@@ -1,0 +1,26 @@
+ Container kf-cloudverify-test-run-9b5e38a6c427 Creating 
+ Container kf-cloudverify-test-run-9b5e38a6c427 Created 
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+449 passed in 23.51s
+System check identified no issues (0 silenced).
+No changes detected
+All checks passed!
+unformatted: File would be reformatted
+  --> config/settings.py:19:26
+   |
+18 |     CSRF_TRUSTED_ORIGINS = [
+   -         f"https://{host}"
+   -         for host in ALLOWED_HOSTS
+   -         if host.endswith(".vercel.app")
+19 +         f"https://{host}" for host in ALLOWED_HOSTS if host.endswith(".vercel.app")
+20 |     ]
+   |
+
+1 file would be reformatted, 55 files already formatted
+

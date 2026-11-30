@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.venv
+node_modules
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.playwright-cli
+static-build
+review
+docs/evidence
+KaryaFlow_REVIEW.zip
+KaryaFlow-Codex-Handoff.md

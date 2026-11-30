@@ -19,3 +19,4 @@ KaryaFlow-Codex-Handoff.md
 docs/evidence/voice-orders-data-*.txt
 .DS_Store
 Thumbs.db
+.vercel/

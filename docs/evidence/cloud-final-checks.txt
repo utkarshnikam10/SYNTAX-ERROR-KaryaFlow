@@ -1,0 +1,5 @@
+ Container kf-cloudverify-test-run-5ec1f8f9d47c Creating 
+ Container kf-cloudverify-test-run-5ec1f8f9d47c Created 
+All checks passed!
+56 files already formatted
+No broken requirements found.
