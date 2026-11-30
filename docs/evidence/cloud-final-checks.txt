@@ -1,5 +1,20 @@
- Container kf-cloudverify-test-run-5ec1f8f9d47c Creating 
- Container kf-cloudverify-test-run-5ec1f8f9d47c Created 
+ Container kf-cloudverify-test-run-4f5f26090183 Creating 
+ Container kf-cloudverify-test-run-4f5f26090183 Created 
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+........................................................................ [ 96%]
+..................                                                       [100%]
+=============================== warnings summary ===============================
+tests/integration/test_http.py: 9 warnings
+tests/integration/test_voice_work_orders.py: 20 warnings
+  /usr/local/lib/python3.13/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /app/static-build/
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+450 passed, 29 warnings in 31.13s
 All checks passed!
 56 files already formatted
 No broken requirements found.

@@ -1,9 +1,17 @@
 import runpy
+import tomllib
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_cloud_dependency_manifest_matches_the_verified_docker_runtime():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    requirements = (ROOT / "requirements.txt").read_text().splitlines()
+    assert sorted(project["dependencies"]) == sorted(filter(None, requirements))
+    assert project["requires-python"] == ">=3.13"
 
 
 @pytest.fixture
