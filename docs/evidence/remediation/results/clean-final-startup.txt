@@ -1,0 +1,92 @@
+Command: docker compose -p kf-final-233e2edf up --build -d --wait
+Exit: 0
+ Image kf-final-233e2edf-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 618B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 190B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [runtime 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.44kB 0.0s done
+#5 DONE 0.0s
+
+#7 [runtime 5/6] COPY . .
+#7 CACHED
+
+#8 [runtime 3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [runtime 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 --create-home karya
+#9 CACHED
+
+#10 [runtime 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 6/6] RUN mkdir -p static-build && chown karya:karya static-build
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:9e36d1d4deba20095636f4339f6a8b6fb232987fcb9d03c016906d2a135c4670 0.0s done
+#12 exporting config sha256:93fff3526bbbb2c3772181ec4d10539d454206278293be4ecdf234c9b54e3080 0.0s done
+#12 exporting attestation manifest sha256:0d0ea56147611d2e925511a08e6b45a6a2fec3a404de592ca845fbd2f2ab97bf 0.0s done
+#12 exporting manifest list sha256:fb7971e8212c0e2edf886c2e2f2b4d9507ce6742d230c7f4dd60eeade9b69a4a
+#12 exporting manifest list sha256:fb7971e8212c0e2edf886c2e2f2b4d9507ce6742d230c7f4dd60eeade9b69a4a 0.0s done
+#12 naming to docker.io/library/kf-final-233e2edf-web:latest done
+#12 unpacking to docker.io/library/kf-final-233e2edf-web:latest done
+#12 DONE 0.2s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image kf-final-233e2edf-web Built 
+ Network kf-final-233e2edf_default Creating 
+ Volume kf-final-233e2edf_credentials Creating 
+ Network kf-final-233e2edf_default Creating 
+ Volume kf-final-233e2edf_credentials Creating 
+ Volume kf-final-233e2edf_data Creating 
+ Volume kf-final-233e2edf_data Creating 
+ Volume kf-final-233e2edf_credentials Created 
+ Volume kf-final-233e2edf_credentials Created 
+ Container kf-final-233e2edf-credentials-1 Creating 
+ Volume kf-final-233e2edf_data Created 
+ Volume kf-final-233e2edf_data Created 
+ Network kf-final-233e2edf_default Created 
+ Network kf-final-233e2edf_default Created 
+ Container kf-final-233e2edf-credentials-1 Created 
+ Container kf-final-233e2edf-db-1 Creating 
+ Container kf-final-233e2edf-db-1 Created 
+ Container kf-final-233e2edf-web-1 Creating 
+ Container kf-final-233e2edf-web-1 Created 
+ Container kf-final-233e2edf-credentials-1 Starting 
+ Container kf-final-233e2edf-credentials-1 Started 
+ Container kf-final-233e2edf-credentials-1 Waiting 
+ Container kf-final-233e2edf-credentials-1 Exited 
+ Container kf-final-233e2edf-db-1 Starting 
+ Container kf-final-233e2edf-db-1 Started 
+ Container kf-final-233e2edf-db-1 Waiting 
+ Container kf-final-233e2edf-db-1 Healthy 
+ Container kf-final-233e2edf-web-1 Starting 
+ Container kf-final-233e2edf-web-1 Started 
+ Container kf-final-233e2edf-web-1 Waiting 
+ Container kf-final-233e2edf-credentials-1 Waiting 
+ Container kf-final-233e2edf-db-1 Waiting 
+ Container kf-final-233e2edf-credentials-1 Exited 
+ Container kf-final-233e2edf-db-1 Healthy 
+ Container kf-final-233e2edf-web-1 Healthy 

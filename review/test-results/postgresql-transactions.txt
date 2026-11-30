@@ -1,0 +1,40 @@
+> docker compose --project-name kf-independent-423c1c5ce4 run --rm --no-deps test python -m pytest -v -ra tests/integration/test_execution.py
+
+ Container kf-independent-423c1c5ce4-test-run-ae5efd526316 Creating 
+ Container kf-independent-423c1c5ce4-test-run-ae5efd526316 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: /tmp/karyaflow-pytest
+django: version: 5.2.19, settings: config.settings (from ini)
+rootdir: /app
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 22 items
+
+tests/integration/test_execution.py::test_job_104_and_repeat PASSED      [  4%]
+tests/integration/test_execution.py::test_late_failure_rolls_back_entire_workflow PASSED [  9%]
+tests/integration/test_execution.py::test_stale_revision_and_correction PASSED [ 13%]
+tests/integration/test_execution.py::test_tenant_session_role_and_cancellation PASSED [ 18%]
+tests/integration/test_execution.py::test_invalid_proposal[changes0] PASSED [ 22%]
+tests/integration/test_execution.py::test_invalid_proposal[changes1] PASSED [ 27%]
+tests/integration/test_execution.py::test_invalid_proposal[changes2] PASSED [ 31%]
+tests/integration/test_execution.py::test_invalid_proposal[changes3] PASSED [ 36%]
+tests/integration/test_execution.py::test_invalid_proposal[changes4] PASSED [ 40%]
+tests/integration/test_execution.py::test_invalid_proposal[changes5] PASSED [ 45%]
+tests/integration/test_execution.py::test_db_constraints_and_seed_idempotency PASSED [ 50%]
+tests/integration/test_execution.py::test_reversal_preserves_history PASSED [ 54%]
+tests/integration/test_execution.py::test_same_plan_concurrent_confirmation PASSED [ 59%]
+tests/integration/test_execution.py::test_competing_plans_for_same_order PASSED [ 63%]
+tests/integration/test_execution.py::test_modified_dependency_or_parameters_abort_before_business_writes[changes0] PASSED [ 68%]
+tests/integration/test_execution.py::test_modified_dependency_or_parameters_abort_before_business_writes[changes1] PASSED [ 72%]
+tests/integration/test_execution.py::test_modified_dependency_or_parameters_abort_before_business_writes[changes2] PASSED [ 77%]
+tests/integration/test_execution.py::test_modified_dependency_or_parameters_abort_before_business_writes[changes3] PASSED [ 81%]
+tests/integration/test_execution.py::test_compiler_requires_explicit_boolean_actions[changes0] PASSED [ 86%]
+tests/integration/test_execution.py::test_compiler_requires_explicit_boolean_actions[changes1] PASSED [ 90%]
+tests/integration/test_execution.py::test_full_rejection_can_record_zero_sellable_units PASSED [ 95%]
+tests/integration/test_execution.py::test_later_operation_blocks_undo_without_rewriting_history PASSED [100%]
+
+============================== 22 passed in 8.15s ==============================
+
+Exit code: 0
+

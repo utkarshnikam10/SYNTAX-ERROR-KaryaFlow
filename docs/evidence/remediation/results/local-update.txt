@@ -1,0 +1,10 @@
+Local web service refreshed from the tested runtime image.
+Container karyaflooo-web-1 Recreate 
+ Container karyaflooo-web-1 Recreated 
+ Container karyaflooo-web-1 Starting 
+ Container karyaflooo-web-1 Started 
+ Container karyaflooo-web-1 Waiting 
+ Container karyaflooo-web-1 Healthy
+Image ID matches the verified disposable web image.
+GET http://localhost:3000/health/ -> 200 {"status":"ok"}
+Read-only row counts and ordered content digests matched before and after all refreshes across 11 business tables (orders, quality, inventory, dispatch, invoices, workflow records and audit). The existing database and credentials volumes were reused.

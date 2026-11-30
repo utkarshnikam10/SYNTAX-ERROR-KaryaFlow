@@ -1,0 +1,12 @@
+voice-preview 1440 × 1000 × 1270
+work-orders 1440 × 1000 × 1000
+quality 1440 × 1000 × 1000
+inventory 1440 × 1000 × 1000
+billing 1440 × 1000 × 1000
+audit 1440 × 1000 × 1195
+voice-desktop 1440 × 1000 × 1111
+command-centre 1440 × 1000 × 1369
+voice-tablet 768 × 1024 × 1028
+command-centre-tablet 768 × 1024 × 1339
+voice-mobile 390 × 844 × 1235
+command-centre-mobile 390 × 844 × 1561

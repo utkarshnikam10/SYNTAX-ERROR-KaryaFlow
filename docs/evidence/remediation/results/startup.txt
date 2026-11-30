@@ -1,0 +1,89 @@
+Command: docker compose -p kf-audit-233e2edf up -d --build --wait
+Exit: 0
+ Image kf-audit-233e2edf-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 618B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 190B done
+#4 DONE 0.0s
+
+#5 [runtime 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 469.60kB 0.3s done
+#6 DONE 0.3s
+
+#7 [runtime 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [runtime 3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [runtime 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 --create-home karya
+#9 CACHED
+
+#10 [runtime 5/6] COPY . .
+#10 DONE 0.2s
+
+#11 [runtime 6/6] RUN mkdir -p static-build && chown karya:karya static-build
+#11 DONE 0.3s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:b83d8460a7efd096ba2f9d50a41c34f21edc66a07973bd7846f389e25ddb8445 0.0s done
+#12 exporting config sha256:25fd57fff5ead21659c218a6bfe0b484df7520eac6f106e79efb77c59aaafb5b 0.0s done
+#12 exporting attestation manifest sha256:8611d297299f5193bbf0589c2ca692e29e90d15c7ff4804d3c59d66e88ef13d2 0.0s done
+#12 exporting manifest list sha256:a86253bd966f47c0ed731a36110651d4c94c66db0b61c2a73285658ddd462905 0.0s done
+#12 naming to docker.io/library/kf-audit-233e2edf-web:latest
+#12 naming to docker.io/library/kf-audit-233e2edf-web:latest done
+#12 unpacking to docker.io/library/kf-audit-233e2edf-web:latest 0.1s done
+#12 DONE 0.4s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.1s
+ Image kf-audit-233e2edf-web Built 
+ Network kf-audit-233e2edf_default Creating 
+ Volume kf-audit-233e2edf_data Creating 
+ Network kf-audit-233e2edf_default Creating 
+ Volume kf-audit-233e2edf_credentials Creating 
+ Volume kf-audit-233e2edf_credentials Creating 
+ Volume kf-audit-233e2edf_data Creating 
+ Volume kf-audit-233e2edf_data Created 
+ Volume kf-audit-233e2edf_credentials Created 
+ Volume kf-audit-233e2edf_credentials Created 
+ Volume kf-audit-233e2edf_data Created 
+ Container kf-audit-233e2edf-credentials-1 Creating 
+ Network kf-audit-233e2edf_default Created 
+ Network kf-audit-233e2edf_default Created 
+ Container kf-audit-233e2edf-credentials-1 Created 
+ Container kf-audit-233e2edf-db-1 Creating 
+ Container kf-audit-233e2edf-db-1 Created 
+ Container kf-audit-233e2edf-web-1 Creating 
+ Container kf-audit-233e2edf-web-1 Created 
+ Container kf-audit-233e2edf-credentials-1 Starting 
+ Container kf-audit-233e2edf-credentials-1 Started 
+ Container kf-audit-233e2edf-credentials-1 Waiting 
+ Container kf-audit-233e2edf-credentials-1 Exited 
+ Container kf-audit-233e2edf-db-1 Starting 
+ Container kf-audit-233e2edf-db-1 Started 
+ Container kf-audit-233e2edf-db-1 Waiting 
+ Container kf-audit-233e2edf-db-1 Healthy 
+ Container kf-audit-233e2edf-web-1 Starting 
+ Container kf-audit-233e2edf-web-1 Started 
+ Container kf-audit-233e2edf-db-1 Waiting 
+ Container kf-audit-233e2edf-web-1 Waiting 
+ Container kf-audit-233e2edf-credentials-1 Waiting 
+ Container kf-audit-233e2edf-credentials-1 Exited 
+ Container kf-audit-233e2edf-db-1 Healthy 
+ Container kf-audit-233e2edf-web-1 Healthy 

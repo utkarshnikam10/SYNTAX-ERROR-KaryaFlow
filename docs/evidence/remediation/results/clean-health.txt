@@ -1,0 +1,7 @@
+Clean source copy contained .env.example and no .env. Compose received a process-environment allowlist and a loopback port override.
+credentials exited 
+db running healthy
+web running healthy
+GET /health/ 200 {"status":"ok"}
+operations
+ [X] 0001_initial

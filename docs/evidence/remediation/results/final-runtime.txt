@@ -1,0 +1,19 @@
+Command: docker compose -p kf-audit-233e2edf up -d --no-build --wait
+Exit: 0
+ Container kf-audit-233e2edf-db-1 Running 
+ Container kf-audit-233e2edf-web-1 Recreate 
+ Container kf-audit-233e2edf-web-1 Recreated 
+ Container kf-audit-233e2edf-credentials-1 Starting 
+ Container kf-audit-233e2edf-credentials-1 Started 
+ Container kf-audit-233e2edf-credentials-1 Waiting 
+ Container kf-audit-233e2edf-credentials-1 Exited 
+ Container kf-audit-233e2edf-db-1 Waiting 
+ Container kf-audit-233e2edf-db-1 Healthy 
+ Container kf-audit-233e2edf-web-1 Starting 
+ Container kf-audit-233e2edf-web-1 Started 
+ Container kf-audit-233e2edf-db-1 Waiting 
+ Container kf-audit-233e2edf-web-1 Waiting 
+ Container kf-audit-233e2edf-credentials-1 Waiting 
+ Container kf-audit-233e2edf-credentials-1 Exited 
+ Container kf-audit-233e2edf-db-1 Healthy 
+ Container kf-audit-233e2edf-web-1 Healthy 

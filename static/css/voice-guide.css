@@ -1,0 +1,43 @@
+#guide-open {
+  margin-inline-start: auto;
+  min-height: 36px;
+  color: var(--voice-light);
+}
+.voice-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 24px;
+  margin: 16px 0;
+  border-inline-start: 2px solid var(--blue);
+  padding: 4px 0 4px 16px;
+}
+.guide-copy h2 {
+  font: 600 18px/1.4 var(--display);
+  color: var(--text);
+}
+.guide-copy p, #guide-steps ol, #guide-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+.guide-copy p { margin: 2px 0 0; }
+.guide-controls { display: flex; align-items: center; gap: 12px; }
+.guide-controls button { min-height: 44px; }
+#guide-steps, #guide-status { grid-column: 1 / -1; }
+#guide-steps summary { width: fit-content; cursor: pointer; color: var(--blue); padding: 4px 0; }
+#guide-steps ol { padding-inline-start: 20px; margin: 7px 0; }
+#guide-steps li + li { margin-top: 5px; }
+#guide-steps li[aria-current="step"] { color: var(--text); }
+#guide-status:empty { display: none; }
+@media (max-width: 700px) {
+  .voice-guide { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-inline-start: 12px; }
+  #guide-open { font-size: 12px; }
+}
+@media (max-width: 440px) {
+  .instrument-settings:has(#guide-open:not([hidden])) { flex-wrap: wrap; column-gap: 6px; }
+  .instrument-settings:has(#guide-open:not([hidden])) .instrument-name { font-size: 12px; }
+  #guide-open { padding-inline: 3px; }
+  #guide-open svg { display: none; }
+}

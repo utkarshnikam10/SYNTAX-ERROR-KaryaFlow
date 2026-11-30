@@ -1,0 +1,177 @@
+{
+  "origin": "loopback, running application",
+  "evidence": [
+    {
+      "file": "desktop/command-centre.png",
+      "route": "/overview/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/voice-workspace.png",
+      "route": "/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/work-orders.png",
+      "route": "/orders/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/production.png",
+      "route": "/production/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/quality-control.png",
+      "route": "/quality/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/inventory.png",
+      "route": "/inventory/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/dispatch.png",
+      "route": "/dispatch/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/billing.png",
+      "route": "/billing/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/customers.png",
+      "route": "/customers/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/business-intelligence.png",
+      "route": "/analytics/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/audit-history.png",
+      "route": "/audit/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "tablet/command-centre.png",
+      "route": "/overview/",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768
+    },
+    {
+      "file": "tablet/voice-workspace.png",
+      "route": "/",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768
+    },
+    {
+      "file": "tablet/work-orders.png",
+      "route": "/orders/",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768
+    },
+    {
+      "file": "tablet/inventory.png",
+      "route": "/inventory/",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768
+    },
+    {
+      "file": "tablet/billing.png",
+      "route": "/billing/",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768
+    },
+    {
+      "file": "tablet/audit-history.png",
+      "route": "/audit/",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768
+    },
+    {
+      "file": "mobile/command-centre.png",
+      "route": "/overview/",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "file": "mobile/voice-workspace.png",
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "file": "mobile/work-orders.png",
+      "route": "/orders/",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "file": "mobile/inventory.png",
+      "route": "/inventory/",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "file": "mobile/billing.png",
+      "route": "/billing/",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "file": "mobile/audit-history.png",
+      "route": "/audit/",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "methods": {
+    "GET": 253
+  },
+  "networkStatuses": {
+    "200": 253
+  },
+  "chromeVersion": "158.0.8127.37"
+}

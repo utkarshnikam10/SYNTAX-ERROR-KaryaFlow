@@ -1,0 +1,56 @@
+services:
+  credentials:
+    image: python:3.13-slim
+    command: ["python", "/setup/init.py"]
+    volumes:
+      - credentials:/credentials
+      - ./docker/init.py:/setup/init.py:ro
+    network_mode: none
+    restart: "no"
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: karyaflow
+      POSTGRES_USER: karyaflow
+      POSTGRES_PASSWORD_FILE: /run/karya/postgres
+    volumes:
+      - data:/var/lib/postgresql/data
+      - credentials:/run/karya:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karyaflow -d karyaflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  web:
+    build:
+      context: .
+      target: runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - credentials:/run/karya:ro
+    ports:
+      - "127.0.0.1:${KARYAFLOW_PORT:-3000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+      start_period: 15s
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    volumes:
+      - credentials:/run/karya:ro
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  credentials:
+  data:

@@ -1,0 +1,30 @@
+{
+  "origin": "loopback, running application",
+  "evidence": [
+    {
+      "file": "desktop/work-order-create.png",
+      "route": "/orders/manage/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "desktop/work-order-edit.png",
+      "route": "/orders/manage/104/",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "methods": {
+    "GET": 25
+  },
+  "networkStatuses": {
+    "200": 25
+  },
+  "chromeVersion": "158.0.8127.37"
+}

@@ -1,0 +1,7 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T test sh -ec "ruff check . && ruff format --check . && python -m pip check"
+Exit: 0
+ Container kf-audit-233e2edf-test-run-1ca15502375b Creating 
+ Container kf-audit-233e2edf-test-run-1ca15502375b Created 
+All checks passed!
+33 files already formatted
+No broken requirements found.

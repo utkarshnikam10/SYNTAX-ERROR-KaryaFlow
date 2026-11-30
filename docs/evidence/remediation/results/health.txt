@@ -1,0 +1,6 @@
+Command: docker compose -p kf-audit-233e2edf ps -a
+Exit: 0
+NAME                              IMAGE                   COMMAND                  SERVICE       CREATED              STATUS                          PORTS
+kf-audit-233e2edf-credentials-1   python:3.13-slim        "python /setup/init.…"   credentials   About a minute ago   Exited (0) About a minute ago   
+kf-audit-233e2edf-db-1            postgres:16-alpine      "docker-entrypoint.s…"   db            About a minute ago   Up About a minute (healthy)     5432/tcp
+kf-audit-233e2edf-web-1           kf-audit-233e2edf-web   "sh docker/start.sh"     web           About a minute ago   Up About a minute (healthy)     127.0.0.1:56748->8000/tcp

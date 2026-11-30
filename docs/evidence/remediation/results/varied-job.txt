@@ -1,0 +1,6 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T -v "C:/Users/utkarsh/Desktop/karya flooo/tests:/app/tests:ro" test python -m pytest -q tests/integration/test_http.py::test_hindi_batch_uses_selected_order_and_its_rate_through_http
+Exit: 0
+ Container kf-audit-233e2edf-test-run-c06a63689afc Creating 
+ Container kf-audit-233e2edf-test-run-c06a63689afc Created 
+.                                                                        [100%]
+1 passed in 1.22s

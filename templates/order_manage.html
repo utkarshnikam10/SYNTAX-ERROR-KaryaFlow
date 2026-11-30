@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{% static 'icons/brand.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/workspace.css' %}">
+  <link rel="stylesheet" href="{% static 'css/order-manage.css' %}">
+  <title>KaryaFlow · Manage work orders</title>
+</head>
+<body>
+<main class="order-editor" id="content">
+  <a class="editor-back" href="/orders/">← Work orders</a>
+  <header><h1>{% if order %}Edit Job {{ order.number }}{% else %}Create a work order{% endif %}</h1>
+  <p>Set the production limit and agreed rate used by workflow previews.</p></header>
+  <form method="post" class="panel editor-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="primary" type="submit">{% if order %}Save changes{% else %}Create work order{% endif %}</button>
+  </form>
+  {% if orders %}
+  <section class="panel editor-list">
+    <h2>Existing work orders</h2>
+    <ul>{% for item in orders %}<li><a href="/orders/manage/{{ item.number }}/">Job {{ item.number }}</a><span>{{ item.produced }} / {{ item.ordered }} made</span></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

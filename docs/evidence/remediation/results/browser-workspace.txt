@@ -1,0 +1,9 @@
+Command: node docs/evidence/remediation/results/voice-workspace-check.cjs
+Exit: 0
+Chromium 158.0.8127.37 / typed transcripts on disposable loopback application
+PASS 1440x1000 / 10 stock queries, 5 workflow nodes, keyboard dependency and history, visible microphone and confirmation, cancelled proposal, unchanged business totals, no browser/network errors. Denial: Job 104 80 ready 5 rejected no prepare dispatch
+History and viewport dimensions: {"entries":12,"box":310,"content":759,"page":1440}
+PASS 768x1024 / 10 stock queries, 5 workflow nodes, keyboard dependency and history, visible microphone and confirmation, cancelled proposal, unchanged business totals, no browser/network errors. Denial: Job 104 80 ready 5 rejected no make invoice draft
+History and viewport dimensions: {"entries":12,"box":310,"content":778,"page":768}
+PASS 390x844 / 10 stock queries, 5 workflow nodes, keyboard dependency and history, visible microphone and confirmation, cancelled proposal, unchanged business totals, no browser/network errors. Denial: Job 104 80 ready 5 rejected no prepare dispatch and no make invoice draft
+History and viewport dimensions: {"entries":12,"box":304,"content":798,"page":390}

@@ -1,0 +1,6 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T test python -m pytest -q tests/integration/test_execution.py
+Exit: 0
+ Container kf-audit-233e2edf-test-run-9e56cf8f4bec Creating 
+ Container kf-audit-233e2edf-test-run-9e56cf8f4bec Created 
+......................                                                   [100%]
+22 passed in 14.73s

@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  color: #f4f7fa;
+  background: #090b10;
+}
+.order-editor {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 6vw, 4rem);
+}
+.order-editor h1 {
+  margin: 1.5rem 0 0.45rem;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+}
+.order-editor header p {
+  margin: 0 0 1.5rem;
+  color: #a8b2c1;
+}
+.editor-back,
+.editor-list a {
+  color: #39f5b5;
+}
+.editor-form,
+.editor-list {
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-bottom: 1rem;
+}
+.editor-form p {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+}
+.editor-form input,
+.editor-form select {
+  min-height: 2.6rem;
+  width: 100%;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  color: inherit;
+  background: #131820;
+  border: 1px solid #465364;
+  border-radius: 0.4rem;
+}
+.editor-form select {
+  color-scheme: dark;
+}
+.editor-form :disabled {
+  color: #a8b2c1;
+}
+.editor-form .errorlist {
+  color: #ff999d;
+}
+.editor-list ul {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+}
+.editor-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+}

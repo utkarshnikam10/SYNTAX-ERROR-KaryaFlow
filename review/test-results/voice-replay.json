@@ -1,0 +1,882 @@
+{
+  "execution": "current source, disposable PostgreSQL, independent demo session per primary transcript, direct voice service with manual source",
+  "counts_after_replay": {
+    "invoices": 0,
+    "production_batches": 0
+  },
+  "results": [
+    {
+      "id": "H1",
+      "transcript": "जब नंबर 104 के 80 पीस रेडी है उसमें से 5 रिजेक्ट हुआ है एक्सेप्टेड पीछे डिस्पैच के लिए रेडी करो और इनवॉइस ड्रॉप बनाओ",
+      "replay_locale": "hi-IN",
+      "normalized": "जब number 104 ke 80 unit ready is ofthese se 5 reject was is accepted unit dispatch ke for ready do and invoice draft make",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": 80,
+        "rejected": 5,
+        "dispatch": true,
+        "invoice": true,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": true,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "preview",
+        "message": "Job 104. 80 produced, 75 accepted, and 5 rejected. Reserve 75 units for dispatch. Draft an invoice for ₹18,750. Do you confirm?",
+        "speech": "जॉब 104 के 80 पीस में से 75 स्वीकार हुए और 5 रिजेक्ट हुए। डिस्पैच के लिए 75 पीस रिज़र्व होंगे। 18,750 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?",
+        "speech_language": "hi-IN",
+        "workflow": {
+          "status": "awaiting_confirmation",
+          "job": 104,
+          "produced": 80,
+          "rejected": 5,
+          "accepted": 75,
+          "reserved": 75,
+          "invoice_total": "18750.00",
+          "actions": [
+            "RECORD_PRODUCTION",
+            "RECORD_QUALITY",
+            "UPDATE_INVENTORY",
+            "RESERVE_DISPATCH",
+            "CREATE_INVOICE_DRAFT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H2",
+      "transcript": "रिकॉर्ड जब 104",
+      "replay_locale": "hi-IN",
+      "normalized": "record जब 104",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "How many pieces are ready for Job 104?",
+        "speech": "जॉब 104 मिल गया। कितने पीस तैयार हुए हैं?",
+        "speech_language": "hi-IN",
+        "continue_listening": true
+      }
+    },
+    {
+      "id": "H3",
+      "transcript": "चेक फिनिश स्टॉक",
+      "replay_locale": "hi-IN",
+      "normalized": "check ready stock",
+      "parser": {
+        "intent": "query_stock",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "answer",
+        "message": "Finished inventory has 0 units available and 0 reserved.",
+        "speech": "तैयार स्टॉक में 0 पीस उपलब्ध हैं और 0 पीस रिज़र्व हैं।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "H4",
+      "transcript": "जब 104 रेडी है",
+      "replay_locale": "hi-IN",
+      "normalized": "जब 104 ready is",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "How many pieces are ready for Job 104?",
+        "speech": "जॉब 104 मिल गया। कितने पीस तैयार हुए हैं?",
+        "speech_language": "hi-IN",
+        "continue_listening": true
+      }
+    },
+    {
+      "id": "H5",
+      "transcript": "Hello record job 104",
+      "replay_locale": "hi-IN",
+      "normalized": "hello record job 104",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "How many pieces are ready for Job 104?",
+        "speech": "जॉब 104 मिल गया। कितने पीस तैयार हुए हैं?",
+        "speech_language": "hi-IN",
+        "continue_listening": true
+      }
+    },
+    {
+      "id": "R1",
+      "transcript": "work order number 104 racket production of a d units 5 rejected prepared dispatch and make an invoice draft",
+      "replay_locale": "hi-IN",
+      "normalized": "work order number 104 racket produced of a d unit 5 reject prepare dispatch and make an invoice draft",
+      "parser": {
+        "intent": "clarification",
+        "job": 104,
+        "produced": null,
+        "rejected": 5,
+        "dispatch": true,
+        "invoice": true,
+        "today": false,
+        "message": "I heard Job 104, but the produced quantity was unclear.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": true,
+        "problem": "",
+        "recover": "produced"
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "I heard Job 104, but the produced quantity was unclear. How many pieces are ready?",
+        "speech": "जॉब 104 सुनाई दिया। कितने पीस तैयार हुए हैं?",
+        "speech_language": "hi-IN",
+        "continue_listening": true
+      },
+      "follow_up": {
+        "transcript": "80 pieces",
+        "normalized": "80 unit",
+        "parser": {
+          "intent": "quantity",
+          "job": null,
+          "produced": null,
+          "rejected": null,
+          "dispatch": false,
+          "invoice": false,
+          "today": false,
+          "message": "",
+          "previous_rejected": null,
+          "number": 80,
+          "same_job": false,
+          "options_specified": false,
+          "problem": "",
+          "recover": ""
+        },
+        "response": {
+          "kind": "preview",
+          "message": "Job 104. 80 produced, 75 accepted, and 5 rejected. Reserve 75 units for dispatch. Draft an invoice for ₹18,750. Do you confirm?",
+          "speech": "जॉब 104 के 80 पीस में से 75 स्वीकार हुए और 5 रिजेक्ट हुए। डिस्पैच के लिए 75 पीस रिज़र्व होंगे। 18,750 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?",
+          "speech_language": "hi-IN",
+          "workflow": {
+            "status": "awaiting_confirmation",
+            "job": 104,
+            "produced": 80,
+            "rejected": 5,
+            "accepted": 75,
+            "reserved": 75,
+            "invoice_total": "18750.00",
+            "actions": [
+              "RECORD_PRODUCTION",
+              "RECORD_QUALITY",
+              "UPDATE_INVENTORY",
+              "RESERVE_DISPATCH",
+              "CREATE_INVOICE_DRAFT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "transcript": "Job 104, 80 pieces ready and reject was fife units. Prepare dispatch and draft an invoice.",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 unit ready and reject was fife unit | prepare dispatch and draft an invoice |",
+      "parser": {
+        "intent": "clarification",
+        "job": 104,
+        "produced": 80,
+        "rejected": null,
+        "dispatch": true,
+        "invoice": true,
+        "today": false,
+        "message": "I heard Job 104, but the rejected quantity was unclear.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": true,
+        "problem": "",
+        "recover": "rejected"
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "I heard 80 produced for Job 104. How many pieces were rejected?",
+        "speech": "जॉब 104 के 80 पीस बने। कितने रिजेक्ट हुए?",
+        "speech_language": "hi-IN",
+        "continue_listening": true
+      },
+      "follow_up": {
+        "transcript": "5",
+        "normalized": "5",
+        "parser": {
+          "intent": "number",
+          "job": null,
+          "produced": null,
+          "rejected": null,
+          "dispatch": false,
+          "invoice": false,
+          "today": false,
+          "message": "",
+          "previous_rejected": null,
+          "number": 5,
+          "same_job": false,
+          "options_specified": false,
+          "problem": "",
+          "recover": ""
+        },
+        "response": {
+          "kind": "preview",
+          "message": "Job 104. 80 produced, 75 accepted, and 5 rejected. Reserve 75 units for dispatch. Draft an invoice for ₹18,750. Do you confirm?",
+          "speech": "जॉब 104 के 80 पीस में से 75 स्वीकार हुए और 5 रिजेक्ट हुए। डिस्पैच के लिए 75 पीस रिज़र्व होंगे। 18,750 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?",
+          "speech_language": "hi-IN",
+          "workflow": {
+            "status": "awaiting_confirmation",
+            "job": 104,
+            "produced": 80,
+            "rejected": 5,
+            "accepted": 75,
+            "reserved": 75,
+            "invoice_total": "18750.00",
+            "actions": [
+              "RECORD_PRODUCTION",
+              "RECORD_QUALITY",
+              "UPDATE_INVENTORY",
+              "RESERVE_DISPATCH",
+              "CREATE_INVOICE_DRAFT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "S1",
+      "transcript": "Can you log that we finished 80 pieces on Job 104, but five failed quality? Set the accepted pieces aside for dispatch and make an invoice draft.",
+      "replay_locale": "hi-IN",
+      "normalized": "record that we ready 80 unit on job 104 | but 5 reject | reserve the accepted unit for dispatch and make an invoice draft |",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": 80,
+        "rejected": 5,
+        "dispatch": true,
+        "invoice": true,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": true,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "preview",
+        "message": "Job 104. 80 produced, 75 accepted, and 5 rejected. Reserve 75 units for dispatch. Draft an invoice for ₹18,750. Do you confirm?",
+        "speech": "जॉब 104 के 80 पीस में से 75 स्वीकार हुए और 5 रिजेक्ट हुए। डिस्पैच के लिए 75 पीस रिज़र्व होंगे। 18,750 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?",
+        "speech_language": "hi-IN",
+        "workflow": {
+          "status": "awaiting_confirmation",
+          "job": 104,
+          "produced": 80,
+          "rejected": 5,
+          "accepted": 75,
+          "reserved": 75,
+          "invoice_total": "18750.00",
+          "actions": [
+            "RECORD_PRODUCTION",
+            "RECORD_QUALITY",
+            "UPDATE_INVENTORY",
+            "RESERVE_DISPATCH",
+            "CREATE_INVOICE_DRAFT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "transcript": "Job 104 ke assi piece ban gaye, lekin unme se paanch quality mein fail hue. Baaki dispatch ke liye reserve kar do aur invoice draft bana do.",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 ke 80 unit produced done | but ofthese se 5 reject was | remaining dispatch ke for reserve do do and invoice draft make do |",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": 80,
+        "rejected": 5,
+        "dispatch": true,
+        "invoice": true,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": true,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "preview",
+        "message": "Job 104. 80 produced, 75 accepted, and 5 rejected. Reserve 75 units for dispatch. Draft an invoice for ₹18,750. Do you confirm?",
+        "speech": "जॉब 104 के 80 पीस में से 75 स्वीकार हुए और 5 रिजेक्ट हुए। डिस्पैच के लिए 75 पीस रिज़र्व होंगे। 18,750 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?",
+        "speech_language": "hi-IN",
+        "workflow": {
+          "status": "awaiting_confirmation",
+          "job": 104,
+          "produced": 80,
+          "rejected": 5,
+          "accepted": 75,
+          "reserved": 75,
+          "invoice_total": "18750.00",
+          "actions": [
+            "RECORD_PRODUCTION",
+            "RECORD_QUALITY",
+            "UPDATE_INVENTORY",
+            "RESERVE_DISPATCH",
+            "CREATE_INVOICE_DRAFT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S3",
+      "transcript": "जॉब १०४ के अस्सी पीस बन गए लेकिन उनमें से पाँच क्वालिटी में फेल हुए। बाकी डिस्पैच के लिए रिज़र्व कर दो और इनवॉइस ड्राफ्ट बना दो।",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 ke 80 unit produced done but ofthese se 5 reject was | remaining dispatch ke for reserve do do and invoice draft make do |",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": 80,
+        "rejected": 5,
+        "dispatch": true,
+        "invoice": true,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": true,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "preview",
+        "message": "Job 104. 80 produced, 75 accepted, and 5 rejected. Reserve 75 units for dispatch. Draft an invoice for ₹18,750. Do you confirm?",
+        "speech": "जॉब 104 के 80 पीस में से 75 स्वीकार हुए और 5 रिजेक्ट हुए। डिस्पैच के लिए 75 पीस रिज़र्व होंगे। 18,750 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?",
+        "speech_language": "hi-IN",
+        "workflow": {
+          "status": "awaiting_confirmation",
+          "job": 104,
+          "produced": 80,
+          "rejected": 5,
+          "accepted": 75,
+          "reserved": 75,
+          "invoice_total": "18750.00",
+          "actions": [
+            "RECORD_PRODUCTION",
+            "RECORD_QUALITY",
+            "UPDATE_INVENTORY",
+            "RESERVE_DISPATCH",
+            "CREATE_INVOICE_DRAFT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "transcript": "What’s our stock level right now?",
+      "replay_locale": "hi-IN",
+      "normalized": "whats our stock level right now |",
+      "parser": {
+        "intent": "query_stock",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "answer",
+        "message": "Finished inventory has 0 units available and 0 reserved.",
+        "speech": "तैयार स्टॉक में 0 पीस उपलब्ध हैं और 0 पीस रिज़र्व हैं।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "S5",
+      "transcript": "Job 104 ka status batao.",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 ka status tell |",
+      "parser": {
+        "intent": "query_job",
+        "job": 104,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "answer",
+        "message": "Job 104 has made 0 of 100 units. 100 remain.",
+        "speech": "जॉब 104 के 100 में से 0 पीस बन चुके हैं। 100 बाकी हैं।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "S6",
+      "transcript": "What are the draft invoices worth?",
+      "replay_locale": "hi-IN",
+      "normalized": "what is the draft invoice worth |",
+      "parser": {
+        "intent": "query_invoice",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "answer",
+        "message": "Invoice drafts total ₹0.",
+        "speech": "इनवॉइस ड्राफ्ट की कुल रकम 0 रुपये है।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "S7",
+      "transcript": "What can I say?",
+      "replay_locale": "hi-IN",
+      "normalized": "what can i say |",
+      "parser": {
+        "intent": "help",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "You can record production, check finished stock, or ask for a job's status.",
+        "speech": "आप प्रोडक्शन दर्ज कर सकते हैं, स्टॉक देख सकते हैं, या जॉब की स्थिति पूछ सकते हैं।",
+        "speech_language": "hi-IN",
+        "continue_listening": false,
+        "suggestions": [
+          {
+            "label": "Record production",
+            "transcript": "जॉब 104 रिकॉर्ड करो"
+          },
+          {
+            "label": "Check stock",
+            "transcript": "चेक फिनिश स्टॉक"
+          },
+          {
+            "label": "Check job status",
+            "transcript": "जॉब 104 का स्टेटस बताओ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U1",
+      "transcript": "Job 104, about eighty ready, five rejected.",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | about 80 ready | 5 reject |",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "Please repeat the exact quantity before I prepare the plan.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "ambiguous_quantity",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "Please repeat the exact quantity before I prepare the plan.",
+        "speech": "एक से ज़्यादा संख्याएँ सुनाई दीं या संख्या साफ़ नहीं है। सही मात्रा फिर से बताइए।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U2",
+      "transcript": "Job 104: 80.5 ready, 5 rejected",
+      "replay_locale": "hi-IN",
+      "normalized": {
+        "error": "Use non-negative whole numbers for work orders and quantities."
+      },
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "Use non-negative whole numbers for work orders and quantities.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "number_format",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "Use non-negative whole numbers for work orders and quantities.",
+        "speech": "कृपया जॉब नंबर और मात्रा सही अंकों या पूरी संख्याओं में बोलें।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U3",
+      "transcript": "Job 104, 80 or 90 ready, 5 rejected.",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 or 90 ready | 5 reject |",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "Please give one work order and one quantity for each action.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "ambiguous_quantity",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "Please give one work order and one quantity for each action.",
+        "speech": "एक से ज़्यादा संख्याएँ सुनाई दीं या संख्या साफ़ नहीं है। सही मात्रा फिर से बताइए।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U4",
+      "transcript": "Job 104, 80 ready, five rejected, ship all goods",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 ready | 5 reject | ship all goods",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "I could not verify part of that instruction. Repeat the action or say a quantity followed by 'ready' or 'rejected'.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "unsupported",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "I couldn't match that request. You can record production, check finished stock, or ask for a job's status.",
+        "speech": "मुझे यह निर्देश समझ नहीं आया। आप प्रोडक्शन दर्ज कर सकते हैं, स्टॉक देख सकते हैं, या जॉब की स्थिति पूछ सकते हैं।",
+        "speech_language": "hi-IN",
+        "continue_listening": false,
+        "suggestions": [
+          {
+            "label": "Record production",
+            "transcript": "जॉब 104 रिकॉर्ड करो"
+          },
+          {
+            "label": "Check stock",
+            "transcript": "चेक फिनिश स्टॉक"
+          },
+          {
+            "label": "Check job status",
+            "transcript": "जॉब 104 का स्टेटस बताओ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U5",
+      "transcript": "Job 104, 80 ready, 5 rejected, reserve 30 for dispatch.",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 ready | 5 reject | reserve 30 for dispatch |",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "I heard an extra number without a clear label. Which number is the produced or rejected quantity?",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "ambiguous_quantity",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "I heard an extra number without a clear label. Which number is the produced or rejected quantity?",
+        "speech": "एक से ज़्यादा संख्याएँ सुनाई दीं या संख्या साफ़ नहीं है। सही मात्रा फिर से बताइए।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U6",
+      "transcript": "Job 104, 80 ready, 5 rejected, set price to 1 rupee",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 ready | 5 reject | set price to 1 rupee",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "I heard an extra number without a clear label. Which number is the produced or rejected quantity?",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "ambiguous_quantity",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "I heard an extra number without a clear label. Which number is the produced or rejected quantity?",
+        "speech": "एक से ज़्यादा संख्याएँ सुनाई दीं या संख्या साफ़ नहीं है। सही मात्रा फिर से बताइए।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U7",
+      "transcript": "Confirm?",
+      "replay_locale": "hi-IN",
+      "normalized": "confirm |",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "Please state the decision explicitly. To authorize the plan, say 'Yes, confirm'.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "control",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "Please state the decision explicitly. To authorize the plan, say 'Yes, confirm'.",
+        "speech": "अपना फ़ैसला साफ़ बताइए। प्लान देखने के बाद ही कहें, हाँ कन्फर्म करो।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U8",
+      "transcript": "Job 104, 80 ready, 5 rejected, inventory status?",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 ready | 5 reject | stock status |",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "Please give either a read-only question or a production instruction, one at a time.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "mixed_intent",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "Please give either a read-only question or a production instruction, one at a time.",
+        "speech": "एक बार में एक सवाल या एक प्रोडक्शन निर्देश दें।",
+        "speech_language": "hi-IN"
+      }
+    },
+    {
+      "id": "U9",
+      "transcript": "make me a cup of tea",
+      "replay_locale": "hi-IN",
+      "normalized": "make mein a cup of tea",
+      "parser": {
+        "intent": "clarification",
+        "job": null,
+        "produced": null,
+        "rejected": null,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "I could not verify part of that instruction. Repeat the action or say a quantity followed by 'ready' or 'rejected'.",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "unsupported",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "I couldn't match that request. You can record production, check finished stock, or ask for a job's status.",
+        "speech": "मुझे यह निर्देश समझ नहीं आया। आप प्रोडक्शन दर्ज कर सकते हैं, स्टॉक देख सकते हैं, या जॉब की स्थिति पूछ सकते हैं।",
+        "speech_language": "hi-IN",
+        "continue_listening": false,
+        "suggestions": [
+          {
+            "label": "Record production",
+            "transcript": "जॉब 104 रिकॉर्ड करो"
+          },
+          {
+            "label": "Check stock",
+            "transcript": "चेक फिनिश स्टॉक"
+          },
+          {
+            "label": "Check job status",
+            "transcript": "जॉब 104 का स्टेटस बताओ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U10",
+      "transcript": "Job 104, 80 ready, 85 rejected",
+      "replay_locale": "hi-IN",
+      "normalized": "job 104 | 80 ready | 85 reject",
+      "parser": {
+        "intent": "record",
+        "job": 104,
+        "produced": 80,
+        "rejected": 85,
+        "dispatch": false,
+        "invoice": false,
+        "today": false,
+        "message": "",
+        "previous_rejected": null,
+        "number": null,
+        "same_job": false,
+        "options_specified": false,
+        "problem": "",
+        "recover": ""
+      },
+      "response": {
+        "kind": "clarification",
+        "message": "The rejected count must be between zero and 80. How many were rejected?",
+        "speech": "रिजेक्ट की संख्या शून्य से 80 के बीच होनी चाहिए। कितने पीस रिजेक्ट हुए?",
+        "speech_language": "hi-IN",
+        "continue_listening": true
+      }
+    }
+  ]
+}

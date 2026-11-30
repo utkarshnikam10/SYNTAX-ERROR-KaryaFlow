@@ -1,0 +1,91 @@
+> docker compose --project-name kf-independent-423c1c5ce4 up --build -d --wait --wait-timeout 90 web
+
+ Image kf-independent-423c1c5ce4-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 652B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 190B done
+#4 DONE 0.0s
+
+#5 [runtime 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 570.78kB 0.1s done
+#6 DONE 0.1s
+
+#7 [runtime 3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [runtime 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [runtime 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 --create-home karya
+#9 CACHED
+
+#10 [runtime 5/6] COPY . .
+#10 DONE 0.1s
+
+#11 [runtime 6/6] RUN mkdir -p static-build && chown karya:karya static-build
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:345694362fcd0b5638fd84e9b80993635f13a1ddee192cf8b4c9688d4cc36db9 0.0s done
+#12 exporting config sha256:501b0f58c2da8cbc0cdd63eb6f3fad2974ac429b8fb0beb25ff1163c06cf234d 0.0s done
+#12 exporting attestation manifest sha256:8e0da80ffa9e2092d2bec9d9e8ced092a792f16e6c267646f758531fda5ffc95 0.0s done
+#12 exporting manifest list sha256:d75b3c9513c38eb79a068249f1fd734f44415e145ce7f78d27e40c516351962d 0.0s done
+#12 naming to docker.io/library/kf-independent-423c1c5ce4-web:latest done
+#12 unpacking to docker.io/library/kf-independent-423c1c5ce4-web:latest 0.1s done
+#12 DONE 0.3s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image kf-independent-423c1c5ce4-web Built 
+ Network kf-independent-423c1c5ce4_default Creating 
+ Volume kf-independent-423c1c5ce4_data Creating 
+ Volume kf-independent-423c1c5ce4_data Creating 
+ Network kf-independent-423c1c5ce4_default Creating 
+ Volume kf-independent-423c1c5ce4_credentials Creating 
+ Volume kf-independent-423c1c5ce4_credentials Creating 
+ Volume kf-independent-423c1c5ce4_data Created 
+ Volume kf-independent-423c1c5ce4_data Created 
+ Volume kf-independent-423c1c5ce4_credentials Created 
+ Volume kf-independent-423c1c5ce4_credentials Created 
+ Container kf-independent-423c1c5ce4-credentials-1 Creating 
+ Network kf-independent-423c1c5ce4_default Created 
+ Network kf-independent-423c1c5ce4_default Created 
+ Container kf-independent-423c1c5ce4-credentials-1 Created 
+ Container kf-independent-423c1c5ce4-db-1 Creating 
+ Container kf-independent-423c1c5ce4-db-1 Created 
+ Container kf-independent-423c1c5ce4-web-1 Creating 
+ Container kf-independent-423c1c5ce4-web-1 Created 
+ Container kf-independent-423c1c5ce4-credentials-1 Starting 
+ Container kf-independent-423c1c5ce4-credentials-1 Started 
+ Container kf-independent-423c1c5ce4-credentials-1 Waiting 
+ Container kf-independent-423c1c5ce4-credentials-1 Exited 
+ Container kf-independent-423c1c5ce4-db-1 Starting 
+ Container kf-independent-423c1c5ce4-db-1 Started 
+ Container kf-independent-423c1c5ce4-db-1 Waiting 
+ Container kf-independent-423c1c5ce4-db-1 Healthy 
+ Container kf-independent-423c1c5ce4-web-1 Starting 
+ Container kf-independent-423c1c5ce4-web-1 Started 
+ Container kf-independent-423c1c5ce4-db-1 Waiting 
+ Container kf-independent-423c1c5ce4-web-1 Waiting 
+ Container kf-independent-423c1c5ce4-credentials-1 Waiting 
+ Container kf-independent-423c1c5ce4-credentials-1 Exited 
+ Container kf-independent-423c1c5ce4-db-1 Healthy 
+ Container kf-independent-423c1c5ce4-web-1 Healthy 
+
+Exit code: 0

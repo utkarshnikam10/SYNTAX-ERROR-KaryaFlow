@@ -1,0 +1,115 @@
+Command: docker compose -p kf-audit-233e2edf --profile test build web test
+Exit: 0
+ Image kf-audit-233e2edf-web Building 
+ Image kf-audit-233e2edf-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.15kB done
+#1 DONE 0.0s
+
+#2 [test internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.1s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 190B done
+#4 transferring context: 190B done
+#4 DONE 0.0s
+
+#5 [test runtime 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#5 DONE 0.0s
+
+#6 [web internal] load build context
+#6 transferring context: 29.25kB 0.0s done
+#6 DONE 0.0s
+
+#7 [web runtime 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [web runtime 3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [web runtime 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 --create-home karya
+#9 CACHED
+
+#10 [test runtime 5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [web runtime 6/6] RUN mkdir -p static-build && chown karya:karya static-build
+#11 DONE 0.2s
+
+#12 [test test 1/2] COPY requirements-dev.txt .
+#12 DONE 0.1s
+
+#13 [web] exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:b0d095c8ac0599b3ddaa2da5edd8b2846bdba2fabec9d118da095c7c06bb8eb8 0.0s done
+#13 exporting config sha256:3bf1e68285218134960dc2c7cffbf146641fced2a0c4a364ea9040c5114a9a42 0.0s done
+#13 exporting attestation manifest sha256:49d2cbfd7f1bf06120cd098a19f6972567d325f72aa91b570b6ee74ddf416c5e 0.0s done
+#13 exporting manifest list sha256:2ebe8d885161656c1f3e04d2b091e4f889b3afaaca47377365053b70305fdd65 0.0s done
+#13 naming to docker.io/library/kf-audit-233e2edf-web:latest done
+#13 unpacking to docker.io/library/kf-audit-233e2edf-web:latest 0.1s done
+#13 DONE 0.4s
+
+#14 [test test 2/2] RUN pip install --no-cache-dir -r requirements-dev.txt
+#14 ...
+
+#15 [web] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#14 [test test 2/2] RUN pip install --no-cache-dir -r requirements-dev.txt
+#14 1.944 Requirement already satisfied: Django==5.2.19 in /usr/local/lib/python3.13/site-packages (from -r /app/requirements.txt (line 1)) (5.2.19)
+#14 1.945 Requirement already satisfied: psycopg==3.3.9 in /usr/local/lib/python3.13/site-packages (from psycopg[binary]==3.3.9->-r /app/requirements.txt (line 2)) (3.3.9)
+#14 1.945 Requirement already satisfied: gunicorn==27.0.1 in /usr/local/lib/python3.13/site-packages (from -r /app/requirements.txt (line 3)) (27.0.1)
+#14 1.946 Requirement already satisfied: whitenoise==6.12.0 in /usr/local/lib/python3.13/site-packages (from -r /app/requirements.txt (line 4)) (6.12.0)
+#14 2.320 Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 2))
+#14 2.400   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#14 2.437 Collecting pytest-django==4.14.0 (from -r requirements-dev.txt (line 3))
+#14 2.455   Downloading pytest_django-4.14.0-py3-none-any.whl.metadata (8.1 kB)
+#14 2.815 Collecting ruff==0.17.6 (from -r requirements-dev.txt (line 4))
+#14 2.888   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+#14 2.894 Requirement already satisfied: asgiref>=3.8.1 in /usr/local/lib/python3.13/site-packages (from Django==5.2.19->-r /app/requirements.txt (line 1)) (3.13.0)
+#14 2.894 Requirement already satisfied: sqlparse>=0.3.1 in /usr/local/lib/python3.13/site-packages (from Django==5.2.19->-r /app/requirements.txt (line 1)) (0.6.1)
+#14 2.922 Collecting iniconfig>=2 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+#14 3.342   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#14 3.516 Collecting packaging>=24 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+#14 3.725   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#14 3.999 Collecting pluggy<2,>=1.6 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+#14 4.111   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#14 4.147 Collecting pygments>=2.15 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+#14 4.164   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#14 4.170 Requirement already satisfied: psycopg-binary==3.3.9 in /usr/local/lib/python3.13/site-packages (from psycopg[binary]==3.3.9->-r /app/requirements.txt (line 2)) (3.3.9)
+#14 4.193 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#14 4.251 Downloading pytest_django-4.14.0-py3-none-any.whl (27 kB)
+#14 4.269 Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+#14 4.870    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 18.3 MB/s  0:00:00
+#14 4.890 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#14 4.926 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#14 5.094 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#14 5.507 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#14 6.250    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 3.3 MB/s  0:00:00
+#14 6.373 Installing collected packages: ruff, pygments, pluggy, packaging, iniconfig, pytest, pytest-django
+#14 7.851 
+#14 7.855 Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pytest-django-4.14.0 ruff-0.17.6
+#14 7.855 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 DONE 8.1s
+
+#16 [test] exporting to image
+#16 exporting layers
+#16 exporting layers 1.5s done
+#16 exporting manifest sha256:9ccfa208e048e6b31a7e8a53decd0a9bb4bfc098fb9848e527b4543d1eda0804 0.0s done
+#16 exporting config sha256:dc7f287e9a29cb2fb5075077dcc53fb468d0655299a0a4774a37b46329d40e92 0.0s done
+#16 exporting attestation manifest sha256:0376b5d4e534b139102bebb9387e457d59323043149dfa40843b455aa0ed300c 0.0s done
+#16 exporting manifest list sha256:f8b08956685d8cba40fcec19fc49a540fe165fa0a9fba00e5e3f5586e07e1761 0.0s done
+#16 naming to docker.io/library/kf-audit-233e2edf-test:latest done
+#16 unpacking to docker.io/library/kf-audit-233e2edf-test:latest
+#16 unpacking to docker.io/library/kf-audit-233e2edf-test:latest 0.4s done
+#16 DONE 2.0s
+
+#17 [test] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image kf-audit-233e2edf-web Built 
+ Image kf-audit-233e2edf-test Built 

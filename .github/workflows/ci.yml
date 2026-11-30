@@ -1,0 +1,35 @@
+name: Verify KaryaFlow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: karyaflow-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start without API keys or an env file
+        run: docker compose --profile test build && docker compose up -d --wait
+      - name: Verify Django, schema, formatting and dependencies
+        run: >-
+          docker compose run --rm --no-deps -T test sh -c
+          'python manage.py check && python manage.py makemigrations --check --dry-run && ruff check . && ruff format --check . && pip check'
+      - name: Run PostgreSQL regression suite
+        run: docker compose run --rm --no-deps -T test python -m pytest -q -ra
+      - name: Check application health
+        run: curl --fail --retry 3 http://localhost:3000/health/
+      - name: Print service logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Remove disposable CI containers and volumes
+        if: always()
+        run: docker compose --profile test down --volumes --remove-orphans

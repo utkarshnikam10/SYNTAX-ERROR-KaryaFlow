@@ -1,0 +1,22 @@
+> docker compose --project-name kf-independent-423c1c5ce4 down --volumes
+
+ Container kf-independent-423c1c5ce4-web-1 Stopping 
+ Container kf-independent-423c1c5ce4-web-1 Stopped 
+ Container kf-independent-423c1c5ce4-web-1 Removing 
+ Container kf-independent-423c1c5ce4-web-1 Removed 
+ Container kf-independent-423c1c5ce4-db-1 Stopping 
+ Container kf-independent-423c1c5ce4-db-1 Stopped 
+ Container kf-independent-423c1c5ce4-db-1 Removing 
+ Container kf-independent-423c1c5ce4-db-1 Removed 
+ Container kf-independent-423c1c5ce4-credentials-1 Stopping 
+ Container kf-independent-423c1c5ce4-credentials-1 Stopped 
+ Container kf-independent-423c1c5ce4-credentials-1 Removing 
+ Container kf-independent-423c1c5ce4-credentials-1 Removed 
+ Volume kf-independent-423c1c5ce4_credentials Removing 
+ Volume kf-independent-423c1c5ce4_data Removing 
+ Network kf-independent-423c1c5ce4_default Removing 
+ Volume kf-independent-423c1c5ce4_credentials Removed 
+ Volume kf-independent-423c1c5ce4_data Removed 
+ Network kf-independent-423c1c5ce4_default Removed 
+
+Exit code: 0

@@ -1,0 +1,8 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T test python -m pytest -q tests/unit/test_voice_safety.py tests/unit/test_hindi_numbers.py
+Exit: 0
+ Container kf-audit-233e2edf-test-run-0ba7fd5e9e06 Creating 
+ Container kf-audit-233e2edf-test-run-0ba7fd5e9e06 Created 
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+.............................                                            [100%]
+173 passed in 0.67s

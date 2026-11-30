@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.playwright-cli/
+static-build/
+node_modules/
+*.sqlite3
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+# Local review archives and machine-specific verification fingerprints.
+KaryaFlow_REVIEW.zip
+KaryaFlow-Codex-Handoff.md
+docs/evidence/voice-orders-data-*.txt
+.DS_Store
+Thumbs.db

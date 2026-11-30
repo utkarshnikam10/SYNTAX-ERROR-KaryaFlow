@@ -1,0 +1,6 @@
+> docker compose --project-name kf-independent-423c1c5ce4 exec -T web python manage.py check
+
+System check identified no issues (0 silenced).
+
+Exit code: 0
+

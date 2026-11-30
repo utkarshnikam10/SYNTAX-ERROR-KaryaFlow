@@ -1,0 +1,13 @@
+v24.13.0
+
+> node --check static/js/speech.js
+Exit code: 0
+
+> node --check static/js/instrument.js
+Exit code: 0
+
+> node --check static/js/workspace.js
+Exit code: 0
+
+> node --check tests/browser/smoke.cjs
+Exit code: 0

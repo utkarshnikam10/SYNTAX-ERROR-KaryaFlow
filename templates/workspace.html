@@ -1,0 +1,103 @@
+﻿{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10"><title>KaryaFlow · Voice workspace</title>
+<link rel="icon" href="{% static 'icons/brand.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'css/workspace.css' %}">
+<link rel="stylesheet" href="{% static 'css/voice-workspace.css' %}">
+<link rel="stylesheet" href="{% static 'css/operations.css' %}">
+<link rel="stylesheet" href="{% static 'css/voice-guide.css' %}">
+<script type="module" src="{% static 'js/workspace.js' %}"></script>
+</head>
+<body data-screen="{{ screen|default:'voice' }}">
+<a class="skip" href="#content">Skip to workspace</a>
+<div class="shell">
+<aside class="nav-rail" id="nav-rail" aria-label="Workspace navigation">
+  <div class="brand-row"><a class="brand" href="/" aria-label="KaryaFlow voice workspace">{% include 'icon.html' with name='brand' %}<strong>Karya<span>Flow</span></strong></a><button id="rail-close" class="icon-button mobile-only" aria-label="Close navigation">{% include 'icon.html' with name='close' %}</button></div>
+  <div class="org"><span class="org-icon">{% include 'icon.html' with name='factory' %}</span><div><strong id="org-name">Demo workspace</strong><small>Manufacturing operations</small></div></div>
+  <nav id="nav-links" aria-label="Main navigation"></nav>
+  <div class="nav-foot"><span class="avatar">S</span><div><strong id="profile-name">Supervisor</strong><small id="profile-role">{% if demo %}Demo session{% else %}Workspace account{% endif %}</small></div></div>
+  {% if demo %}<form action="/demo/reset/" method="post" id="demo-reset" class="demo-reset">{% csrf_token %}<input type="hidden" name="confirmation" value="reset-demo"><button type="submit" class="text-button" title="Start a fresh fictional demo">Fresh demo</button></form>{% endif %}
+</aside>
+<button class="drawer-backdrop" id="drawer-backdrop" tabindex="-1" aria-label="Close navigation" hidden></button>
+<div class="page">
+<header class="topbar"><div class="crumb"><button class="icon-button" id="rail-toggle" aria-controls="nav-rail" aria-expanded="true" aria-label="Toggle navigation">{% include 'icon.html' with name='collapse' %}</button><span class="crumb-root">Workspace</span><span class="crumb-slash">/</span><span id="crumb-page">Voice workspace</span></div><div class="top-meta"><span class="connection" id="connection"><i></i> Connecting</span><span class="top-line"></span><time id="workspace-date"></time></div></header>
+<main id="content" tabindex="-1">
+<header id="module-header" class="page-intro" {% if screen == 'voice' %}hidden{% endif %}><div><h1 id="page-title" tabindex="-1">Operations</h1><p id="page-subtitle">Loading workshop records…</p></div><div class="module-voice"><button id="module-mic" type="button" class="secondary">{% include 'icon.html' with name='mic' %}<span>Start speaking</span></button><span id="module-voice-status" role="status"></span></div></header>
+<div id="global-error" class="alert" role="alert" hidden></div>
+<div id="voice-view" {% if screen != 'voice' %}hidden{% endif %}>
+<section class="voice-instrument" aria-labelledby="console-title">
+  <div class="instrument-settings">
+    <span class="instrument-name">{% include 'icon.html' with name='wave' %}Voice workspace</span>
+    <button type="button" id="guide-open" class="text-button" aria-controls="voice-guide" hidden>{% include 'icon.html' with name='speaker' %}<span>Voice guide</span></button>
+    <label class="language">{% include 'icon.html' with name='language' %}<span class="sr-only">Recognition language</span><select id="language"><option value="en-IN">English · India</option><option value="hi-IN">Hindi / Hinglish</option></select>{% include 'icon.html' with name='down' %}</label>
+  </div>
+  <div class="stage" id="stage" data-status="idle">
+    <div class="voice-hero-copy">
+      <div class="stage-info"><span class="status" id="voice-status"><i></i> Standby</span><span class="duration" id="duration" hidden></span></div>
+      <h1 id="console-title">Speak a work update.</h1>
+      <p id="hero-help">Say the work order number and your update, or ask about stock.</p>
+    </div>
+    <div class="instrument-field"><canvas id="instrument" width="900" height="400" aria-hidden="true"></canvas><span id="source-status">Browser speech recognition</span></div>
+  </div>
+</section>
+<div class="voice-dock" aria-label="Voice and workflow controls">
+  <div class="voice-capture-controls">
+    <button type="button" class="primary" id="mic">{% include 'icon.html' with name='mic' %}<span>Start speaking</span></button>
+    <button type="button" class="secondary" id="type-command" aria-expanded="false" aria-controls="entry">{% include 'icon.html' with name='keyboard' %}<span>Type command</span></button>
+    <button id="sound" class="text-button" type="button" aria-pressed="true">{% include 'icon.html' with name='speaker' %}<span>Voice replies on</span></button>
+    <button id="pause-voice" class="text-button" type="button" hidden>Pause voice</button>
+  </div>
+  <div id="plan-actions" hidden>
+    <span id="plan-job" class="dock-plan-job"></span>
+    <a href="#flow-title" class="dock-plan-link">Review plan</a>
+    <button class="primary" id="confirm" type="button">{% include 'icon.html' with name='check' %}<span>Confirm workflow</span></button>
+    <button class="secondary" id="cancel" type="button">Cancel</button>
+  </div>
+</div>
+{% include 'voice_guide.html' %}
+<div class="voice-response">
+  <p class="voice-notice" id="voice-notice" role="status"></p>
+  <p id="interim" class="interim-transcript" aria-live="off" hidden></p>
+  <div class="live-readout" aria-live="polite">
+    <div class="heard-line" hidden><small id="transcript-source">Transcript</small><p id="latest-transcript"></p><button class="text-button edit-transcript" id="edit-transcript" type="button" hidden>Edit transcript</button></div>
+    <div class="reply-line" hidden><small>KaryaFlow</small><p id="latest-localized-response"></p><p id="latest-response"></p></div>
+  </div>
+  <div id="voice-suggestions" class="plan-actions" role="group" aria-label="Suggested commands" hidden></div>
+  <form id="entry" hidden>{% csrf_token %}<label for="command">Manual transcript</label><textarea id="command" placeholder="Type a production update or ask about a work order…" maxlength="2000" rows="3"></textarea><div class="entry-foot"><span>Review before execution</span><button class="primary compact" type="submit">Review command {% include 'icon.html' with name='arrow' %}</button></div></form>
+</div>
+<div class="voice-work">
+  <div class="voice-plan-column">
+    <section class="voice-flow" aria-labelledby="flow-title">
+      <header class="voice-section-head"><h2 id="flow-title" tabindex="-1">Execution plan</h2><span id="plan-status" class="plain-status">Awaiting input</span></header>
+      <div id="plan-body" class="plan-body"></div>
+      <div class="reverse-action"><button class="secondary" id="undo" type="button" hidden>Reverse workflow</button></div>
+    </section>
+    <details class="voice-history transcript-panel"><summary><span>{% include 'icon.html' with name='note' %}Conversation</span>{% include 'icon.html' with name='down' %}</summary><ol id="conversation" tabindex="0" aria-label="Recent conversation"><li class="empty-text">Your transcripts and replies will appear here.</li></ol></details>
+  </div>
+  <aside class="voice-reference" aria-label="Work order and command examples">
+    <section aria-labelledby="job-title">
+      <header class="voice-section-head"><h2 id="job-title">Work order context</h2><a class="icon-button small" href="/orders/" aria-label="Open work orders">{% include 'icon.html' with name='corner' %}</a></header>
+      <form id="order-lookup" class="order-lookup">
+        <label for="order-number">Work order number</label>
+        <div class="order-lookup-controls">
+          <input id="order-number" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" required list="order-options" autocomplete="off" placeholder="Choose or enter a number" aria-describedby="order-lookup-hint">
+          <datalist id="order-options"></datalist>
+          <button id="open-order" type="submit" class="secondary compact">Open order</button>
+        </div>
+        <p id="order-lookup-hint">Say the job number in your command, or open an order for examples.</p>
+        <p id="order-lookup-status" role="status"></p>
+      </form>
+      <div id="job-context" class="job-context"><div class="empty-text">Loading work order…</div></div>
+      <a id="manage-orders" class="order-manage-link" href="/orders/manage/" hidden>Create or edit a work order {% include 'icon.html' with name='corner' %}</a>
+    </section>
+    <section aria-labelledby="commands-title"><header class="voice-section-head"><h2 id="commands-title">Try a command</h2></header><div id="examples" class="examples"></div></section>
+  </aside>
+</div>
+</div>
+<div id="module-view" hidden><section class="panel records-panel"><div id="module-content"></div></section></div>
+<noscript><p class="alert">Enable JavaScript to open the voice workspace and review records.</p></noscript>
+</main></div></div>
+</body>
+</html>

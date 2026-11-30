@@ -1,0 +1,5 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T -v "C:/Users/utkarsh/Desktop/karya flooo:/src" test ruff format /src/apps/voice/parser.py /src/tests/unit/test_voice_safety.py
+Exit: 0
+ Container kf-audit-233e2edf-test-run-ee8146e380df Creating 
+ Container kf-audit-233e2edf-test-run-ee8146e380df Created 
+2 files reformatted

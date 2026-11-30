@@ -1,0 +1,26 @@
+> docker compose --project-name kf-independent-423c1c5ce4 run --rm --no-deps test python -m pytest -ra
+
+ Container kf-independent-423c1c5ce4-test-run-620337ad602d Creating 
+ Container kf-independent-423c1c5ce4-test-run-620337ad602d Created 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+cachedir: /tmp/karyaflow-pytest
+django: version: 5.2.19, settings: config.settings (from ini)
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+plugins: django-4.14.0
+collected 186 items
+
+tests/integration/test_http.py ....                                      [  2%]
+tests/integration/test_order_intake.py .........                         [  6%]
+tests/integration/test_voice_conversation.py .......................     [ 19%]
+tests/integration/test_execution.py ......................               [ 31%]
+tests/unit/test_voice_parser.py ........................................ [ 52%]
+........................................................................ [ 91%]
+................                                                         [100%]
+
+============================= 186 passed in 13.00s =============================
+
+Exit code: 0
+

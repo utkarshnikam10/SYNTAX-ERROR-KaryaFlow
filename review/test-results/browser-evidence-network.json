@@ -1,0 +1,101 @@
+{
+  "origin": "disposable local Compose project with fictional Job 104",
+  "simulation": "SpeechRecognition, getUserMedia and speech synthesis replaced in browser test context. Business API requests passed to Django and PostgreSQL.",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    {
+      "file": "voice/01-idle.png",
+      "description": "Actual idle interface in a fresh demo"
+    },
+    {
+      "file": "voice/02-listening.png",
+      "description": "Simulated recognition start and microphone stream"
+    },
+    {
+      "file": "voice/03-transcript-received.png",
+      "description": "Final simulated Hindi/Hinglish transcript with the request briefly held before sending"
+    },
+    {
+      "file": "voice/04-workflow-preview.png",
+      "description": "Real API preview after simulated Hindi/Hinglish recognition"
+    },
+    {
+      "file": "voice/08-validation-failure.png",
+      "description": "Actual HTTP 409 correcting production below the five already rejected units"
+    },
+    {
+      "file": "voice/06-confirmation.png",
+      "description": "Simulated explicit spoken authorization posted with the actual preview ID and version, before execution"
+    },
+    {
+      "file": "voice/07-successful-execution.png",
+      "description": "Real PostgreSQL-backed receipt after explicit simulated speech confirmation"
+    },
+    {
+      "file": "desktop-populated/command-centre.png",
+      "description": "Actual populated /overview/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/work-orders.png",
+      "description": "Actual populated /orders/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/production.png",
+      "description": "Actual populated /production/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/quality-control.png",
+      "description": "Actual populated /quality/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/inventory.png",
+      "description": "Actual populated /inventory/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/dispatch.png",
+      "description": "Actual populated /dispatch/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/billing.png",
+      "description": "Actual populated /billing/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/customers.png",
+      "description": "Actual populated /customers/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/business-intelligence.png",
+      "description": "Actual populated /analytics/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "desktop-populated/audit-history.png",
+      "description": "Actual populated /audit/ after the isolated Job 104 commit"
+    },
+    {
+      "file": "voice/05-clarification.png",
+      "description": "Actual targeted clarification after simulated recognition of a short Hindi job reference"
+    },
+    {
+      "file": "voice/09-microphone-permission-denied.png",
+      "description": "Simulated NotAllowedError and actual retry/manual UI"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "expectedHttpErrors": [
+    [
+      "/api/voice/",
+      409,
+      "Rejected count exceeds corrected production quantity"
+    ]
+  ],
+  "statuses": {
+    "200": 153,
+    "409": 1
+  }
+}

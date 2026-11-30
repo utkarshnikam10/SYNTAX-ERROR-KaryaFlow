@@ -1,0 +1,82 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T -v "C:/Users/utkarsh/Desktop/karya flooo/tests:/app/tests:ro" test python -m pytest -q --tb=line tests/integration/test_voice_conversation.py tests/unit/test_voice_safety.py -k "reviewed_scope_can_be_replaced or unclear_action_cannot_leave or malformed_negative_quantity or past_activity_cannot"
+Exit: 1
+ Container kf-audit-233e2edf-test-run-30d053c40fa3 Creating 
+ Container kf-audit-233e2edf-test-run-30d053c40fa3 Created 
+FFFFFFFFFFF.FF                                                           [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert 'clarification' == 'preview'
+      
+      - preview
+      + clarification
+/app/tests/integration/test_voice_conversation.py:344: AssertionError: assert 'clarification' == 'preview'
+E   AssertionError: assert 'clarification' == 'preview'
+      
+      - preview
+      + clarification
+/app/tests/integration/test_voice_conversation.py:344: AssertionError: assert 'clarification' == 'preview'
+E   AssertionError: assert 'clarification' == 'preview'
+      
+      - preview
+      + clarification
+/app/tests/integration/test_voice_conversation.py:344: AssertionError: assert 'clarification' == 'preview'
+E   KeyError: 'workflow'
+/app/tests/integration/test_voice_conversation.py:368: KeyError: 'workflow'
+E   AssertionError: assert 'preview' == 'clarification'
+      
+      - clarification
+      + preview
+/app/tests/integration/test_voice_conversation.py:367: AssertionError: assert 'preview' == 'clarification'
+E   AssertionError: assert 'preview' == 'clarification'
+      
+      - clarification
+      + preview
+/app/tests/integration/test_voice_conversation.py:367: AssertionError: assert 'preview' == 'clarification'
+E   AssertionError: assert 'preview' == 'clarification'
+      
+      - clarification
+      + preview
+/app/tests/integration/test_voice_conversation.py:367: AssertionError: assert 'preview' == 'clarification'
+E   AssertionError: assert 'workflow' not in {'kind': 'preview', 'message': 'Job 104. 34 produced, 32 accepted, and 2 rejected. Reserve 32 units for dispatch. Draf...32 पीस रिज़र्व होंगे। 8,000 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?', 'speech_language': 'hi-IN', ...}
+     +  where {'kind': 'preview', 'message': 'Job 104. 34 produced, 32 accepted, and 2 rejected. Reserve 32 units for dispatch. Draf...32 पीस रिज़र्व होंगे। 8,000 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?', 'speech_language': 'hi-IN', ...} = <function say.<locals>.send at 0x70254d4256c0>('2 rejected')
+/app/tests/integration/test_voice_conversation.py:377: AssertionError: assert 'workflow' not in {'kind': 'preview', 'message': 'Job 104. 34 produced, 32 accepted, and 2 rejected. Reserve 32 units for dispatch. Draf...32 पीस रिज़र्व होंगे। 8,000 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?', 'speech_language': 'hi-IN', ...}
+E   AssertionError: assert 'record' == 'clarification'
+      
+      - clarification
+      + record
+/app/tests/unit/test_voice_safety.py:148: AssertionError: assert 'record' == 'clarification'
+E   AssertionError: assert 'record' == 'clarification'
+      
+      - clarification
+      + record
+/app/tests/unit/test_voice_safety.py:148: AssertionError: assert 'record' == 'clarification'
+E   AssertionError: assert 'record' == 'clarification'
+      
+      - clarification
+      + record
+/app/tests/unit/test_voice_safety.py:148: AssertionError: assert 'record' == 'clarification'
+E   AssertionError: assert 'record' == 'clarification'
+      
+      - clarification
+      + record
+/app/tests/unit/test_voice_safety.py:148: AssertionError: assert 'record' == 'clarification'
+E   AssertionError: assert 'record' == 'clarification'
+      
+      - clarification
+      + record
+/app/tests/unit/test_voice_safety.py:148: AssertionError: assert 'record' == 'clarification'
+=========================== short test summary info ============================
+FAILED tests/integration/test_voice_conversation.py::test_reviewed_scope_can_be_replaced_before_confirmation[production only-0-0.00]
+FAILED tests/integration/test_voice_conversation.py::test_reviewed_scope_can_be_replaced_before_confirmation[dispatch only-75-0.00]
+FAILED tests/integration/test_voice_conversation.py::test_reviewed_scope_can_be_replaced_before_confirmation[invoice draft only-0-18750.00]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[No prepare dispatch and 8.5 rejected]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[\u091c\u092c 104 \u0915\u0947 80 \u092a\u0940\u0938 \u0924\u0948\u092f\u093e\u0930 \u0939\u094b, 5 \u0930\u093f\u091c\u0947\u0915\u094d\u091f, \u0921\u093f\u0938\u094d\u092a\u0948\u091a \u0915\u0930\u094b]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[Job 104, 80 ready, 5 rejected. We prepared dispatch.]
+FAILED tests/integration/test_voice_conversation.py::test_malformed_negative_quantity_clears_partial_actions
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Can you log Job 409, 26 ready, zero rejected; make an invoice draft?]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[\u091c\u092c 104 \u0915\u0947 80 \u092a\u0940\u0938 \u0924\u0948\u092f\u093e\u0930 \u0939\u094b, 5 \u0930\u093f\u091c\u0947\u0915\u094d\u091f, \u0921\u093f\u0938\u094d\u092a\u0948\u091a \u0915\u0930\u094b]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Job 104, 80 ready, 5 rejected. We prepared dispatch.]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.]
+13 failed, 1 passed, 65 deselected in 2.58s
+

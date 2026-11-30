@@ -1,0 +1,24 @@
+> docker compose --project-name kf-independent-423c1c5ce4 run --rm --no-deps test ruff --version
+
+ Container kf-independent-423c1c5ce4-test-run-7ef57ea21754 Creating 
+ Container kf-independent-423c1c5ce4-test-run-7ef57ea21754 Created 
+ruff 0.17.6
+
+Exit code: 0
+
+> docker compose --project-name kf-independent-423c1c5ce4 run --rm --no-deps test ruff check --no-cache .
+
+ Container kf-independent-423c1c5ce4-test-run-96299d0b9acc Creating 
+ Container kf-independent-423c1c5ce4-test-run-96299d0b9acc Created 
+All checks passed!
+
+Exit code: 0
+
+> docker compose --project-name kf-independent-423c1c5ce4 run --rm --no-deps test ruff format --no-cache --check .
+
+ Container kf-independent-423c1c5ce4-test-run-31bdd07e882a Creating 
+ Container kf-independent-423c1c5ce4-test-run-31bdd07e882a Created 
+42 files already formatted
+
+Exit code: 0
+

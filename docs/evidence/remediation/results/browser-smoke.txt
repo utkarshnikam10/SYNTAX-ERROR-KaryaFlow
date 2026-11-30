@@ -1,0 +1,11 @@
+Command: node tests/browser/smoke.cjs
+Exit: 0
+PASS switching to Hindi preserves preview controls and stale confirmation gives visible and spoken Hindi recovery
+PASS browser workflow, correction, replay, 10 record screens, invoice PDF, keyboard focus, no unexpected browser/network errors
+PASS tablet layout and drawer keyboard control at 768x1024
+PASS mobile layout and drawer keyboard control at 390x844
+PASS microphone denial, hi-IN multi-part simulated recognition, Hindi synthesis events, and transcript correction
+PASS Devanagari speech dialogue, read-only finished stock, and execution gated on explicit confirmation
+PASS unclear speech offers a retry and preserves the editable transcript
+PASS simulated speech recovered the missing count and awaited confirmation
+Evidence: C:\Users\utkarsh\AppData\Local\Temp\kf-remediation-browser-final

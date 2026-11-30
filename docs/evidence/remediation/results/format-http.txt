@@ -1,0 +1,5 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T -v "C:/Users/utkarsh/Desktop/karya flooo/tests:/mnt/tests" test ruff format /mnt/tests/integration/test_http.py
+Exit: 0
+ Container kf-audit-233e2edf-test-run-c7502ceb38be Creating 
+ Container kf-audit-233e2edf-test-run-c7502ceb38be Created 
+1 file reformatted

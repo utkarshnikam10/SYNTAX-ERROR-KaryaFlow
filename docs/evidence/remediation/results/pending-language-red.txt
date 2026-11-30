@@ -1,0 +1,17 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T -v "C:/Users/utkarsh/Desktop/karya flooo/tests:/app/tests:ro" test python -m pytest -q --tb=line tests/integration/test_voice_conversation.py::test_blocked_confirm_button_reads_the_warning_in_the_selected_language
+Exit: 1
+ Container kf-audit-233e2edf-test-run-0496c3e9c1b5 Creating 
+ Container kf-audit-233e2edf-test-run-0496c3e9c1b5 Created 
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ('clarification' == 'clarification'
+      
+        clarification and 'en-IN' == 'hi-IN'
+      
+      - hi-IN
+      + en-IN)
+/app/tests/integration/test_voice_conversation.py:348: AssertionError: assert ('clarification' == 'clarification'
+=========================== short test summary info ============================
+FAILED tests/integration/test_voice_conversation.py::test_blocked_confirm_button_reads_the_warning_in_the_selected_language
+1 failed in 1.16s
+

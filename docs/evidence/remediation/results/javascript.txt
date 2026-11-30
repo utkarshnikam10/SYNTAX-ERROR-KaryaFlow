@@ -1,0 +1,5 @@
+PASS node --check static/js/instrument.js
+PASS node --check static/js/operations.js
+PASS node --check static/js/speech.js
+PASS node --check static/js/workspace.js
+PASS node --check tests/browser/smoke.cjs

@@ -1,0 +1,322 @@
+﻿docker :  Container kf-audit-233e2edf-test-run-d87079e26289 Creating 
+At line:3 char:1
++ docker compose -p kf-audit-233e2edf run --rm -T --no-deps --volume "$ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container kf-a...26289 Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container kf-audit-233e2edf-test-run-d87079e26289 Created 
+FFFFFFFFFFF.FF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_reviewed_scope_can_be_replaced_before_confirmation[production only-0-0.00] _
+
+say = <function say.<locals>.send at 0x7e304aceb420>, choice = 'production only'
+reserved = 0, subtotal = '0.00'
+
+    @pytest.mark.parametrize(
+        ("choice", "reserved", "subtotal"),
+        [
+            ("production only", 0, "0.00"),
+            ("dispatch only", 75, "0.00"),
+            ("invoice draft only", 0, "18750.00"),
+        ],
+    )
+    def test_reviewed_scope_can_be_replaced_before_confirmation(say, choice, reserved, subtotal):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(choice, old)
+>       assert reply["kind"] == "preview"
+E       AssertionError: assert 'clarification' == 'preview'
+E         
+E         - preview
+E         + clarification
+
+tests/integration/test_voice_conversation.py:344: AssertionError
+_ test_reviewed_scope_can_be_replaced_before_confirmation[dispatch only-75-0.00] _
+
+say = <function say.<locals>.send at 0x7e304aceb2e0>, choice = 'dispatch only'
+reserved = 75, subtotal = '0.00'
+
+    @pytest.mark.parametrize(
+        ("choice", "reserved", "subtotal"),
+        [
+            ("production only", 0, "0.00"),
+            ("dispatch only", 75, "0.00"),
+            ("invoice draft only", 0, "18750.00"),
+        ],
+    )
+    def test_reviewed_scope_can_be_replaced_before_confirmation(say, choice, reserved, subtotal):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(choice, old)
+>       assert reply["kind"] == "preview"
+E       AssertionError: assert 'clarification' == 'preview'
+E         
+E         - preview
+E         + clarification
+
+tests/integration/test_voice_conversation.py:344: AssertionError
+_ test_reviewed_scope_can_be_replaced_before_confirmation[invoice draft only-0-18750.00] _
+
+say = <function say.<locals>.send at 0x7e304ac84ae0>
+choice = 'invoice draft only', reserved = 0, subtotal = '18750.00'
+
+    @pytest.mark.parametrize(
+        ("choice", "reserved", "subtotal"),
+        [
+            ("production only", 0, "0.00"),
+            ("dispatch only", 75, "0.00"),
+            ("invoice draft only", 0, "18750.00"),
+        ],
+    )
+    def test_reviewed_scope_can_be_replaced_before_confirmation(say, choice, reserved, subtotal):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(choice, old)
+>       assert reply["kind"] == "preview"
+E       AssertionError: assert 'clarification' == 'preview'
+E         
+E         - preview
+E         + clarification
+
+tests/integration/test_voice_conversation.py:344: AssertionError
+_ test_unclear_action_cannot_leave_older_scope_confirmable[No prepare dispatch and 8.5 rejected] _
+
+say = <function say.<locals>.send at 0x7e304aceb420>
+text = 'No prepare dispatch and 8.5 rejected'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "No prepare dispatch and 8.5 rejected",
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+        ],
+    )
+    def test_unclear_action_cannot_leave_older_scope_confirmable(say, text):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(text, old)
+        assert reply["kind"] == "clarification"
+>       assert reply["workflow"]["status"] == "cancelled"
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'workflow'
+
+tests/integration/test_voice_conversation.py:368: KeyError
+_ test_unclear_action_cannot_leave_older_scope_confirmable[Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?] _
+
+say = <function say.<locals>.send at 0x7e304acc2b60>
+text = 'Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "No prepare dispatch and 8.5 rejected",
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+        ],
+    )
+    def test_unclear_action_cannot_leave_older_scope_confirmable(say, text):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(text, old)
+>       assert reply["kind"] == "clarification"
+E       AssertionError: assert 'preview' == 'clarification'
+E         
+E         - clarification
+E         + preview
+
+tests/integration/test_voice_conversation.py:367: AssertionError
+_ test_unclear_action_cannot_leave_older_scope_confirmable[\u091c\u092c 104 \u0915\u0947 80 \u092a\u0940\u0938 \u0924\u0948\u092f\u093e\u0930 \u0939\u094b, 5 \u0930\u093f\u091c\u0947\u0915\u094d\u091f, \u0921\u093f\u0938\u094d\u092a\u0948\u091a \u0915\u0930\u094b] _
+
+say = <function say.<locals>.send at 0x7e304acc2020>
+text = 'जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "No prepare dispatch and 8.5 rejected",
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+        ],
+    )
+    def test_unclear_action_cannot_leave_older_scope_confirmable(say, text):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(text, old)
+>       assert reply["kind"] == "clarification"
+E       AssertionError: assert 'preview' == 'clarification'
+E         
+E         - clarification
+E         + preview
+
+tests/integration/test_voice_conversation.py:367: AssertionError
+_ test_unclear_action_cannot_leave_older_scope_confirmable[Job 104, 80 ready, 5 rejected. We prepared dispatch.] _
+
+say = <function say.<locals>.send at 0x7e304a9ee8e0>
+text = 'Job 104, 80 ready, 5 rejected. We prepared dispatch.'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "No prepare dispatch and 8.5 rejected",
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+        ],
+    )
+    def test_unclear_action_cannot_leave_older_scope_confirmable(say, text):
+        old = say(MICROPHONE_JOB_104)["workflow"]
+        reply = say(text, old)
+>       assert reply["kind"] == "clarification"
+E       AssertionError: assert 'preview' == 'clarification'
+E         
+E         - clarification
+E         + preview
+
+tests/integration/test_voice_conversation.py:367: AssertionError
+___________ test_malformed_negative_quantity_clears_partial_actions ____________
+
+say = <function say.<locals>.send at 0x7e304acc3560>
+
+    def test_malformed_negative_quantity_clears_partial_actions(say):
+        say("Job 104, 34 ready, prepare dispatch and draft an invoice")
+        assert say("No prepare dispatch and 8.5 rejected")["kind"] == "clarification"
+>       assert "workflow" not in say("2 rejected")
+E       AssertionError: assert 'workflow' not in {'kind': 'preview', 'message': 'Job 104. 34 produced, 32 accepted, and 2 rejected. Reserve 32 units for dispatch. Draf...32 पीस रिज़र्व होंगे। 8,000 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?', 'speech_language': 'hi-IN', ...}
+E        +  where {'kind': 'preview', 'message': 'Job 104. 34 produced, 32 accepted, and 2 rejected. Reserve 32 units for dispatch. Draf...32 पीस रिज़र्व होंगे। 8,000 रुपये का इनवॉइस ड्राफ्ट बनेगा। क्या आप कन्फर्म करते हैं?', 'speech_language': 'hi-IN', ...} = <function say.<locals>.send at 0x7e304acc3560>('2 rejected')
+
+tests/integration/test_voice_conversation.py:377: AssertionError
+_ test_question_condition_or_past_activity_cannot_request_a_new_action[Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?] _
+
+text = 'Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "Can you log Job 409, 26 ready, zero rejected; make an invoice draft?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "जब 409 के 26 पीस तैयार हों, 2 रिजेक्ट, इनवॉइस ड्राफ्ट बनाओ",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+            "Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.",
+        ],
+    )
+    def test_question_condition_or_past_activity_cannot_request_a_new_action(text):
+        cmd = parse_command(text)
+>       assert cmd.intent == "clarification"
+E       AssertionError: assert 'record' == 'clarification'
+E         
+E         - clarification
+E         + record
+
+tests/unit/test_voice_safety.py:148: AssertionError
+_ test_question_condition_or_past_activity_cannot_request_a_new_action[Can you log Job 409, 26 ready, zero rejected; make an invoice draft?] _
+
+text = 'Can you log Job 409, 26 ready, zero rejected; make an invoice draft?'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "Can you log Job 409, 26 ready, zero rejected; make an invoice draft?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "जब 409 के 26 पीस तैयार हों, 2 रिजेक्ट, इनवॉइस ड्राफ्ट बनाओ",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+            "Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.",
+        ],
+    )
+    def test_question_condition_or_past_activity_cannot_request_a_new_action(text):
+        cmd = parse_command(text)
+>       assert cmd.intent == "clarification"
+E       AssertionError: assert 'record' == 'clarification'
+E         
+E         - clarification
+E         + record
+
+tests/unit/test_voice_safety.py:148: AssertionError
+_ test_question_condition_or_past_activity_cannot_request_a_new_action[\u091c\u092c 104 \u0915\u0947 80 \u092a\u0940\u0938 \u0924\u0948\u092f\u093e\u0930 \u0939\u094b, 5 \u0930\u093f\u091c\u0947\u0915\u094d\u091f, \u0921\u093f\u0938\u094d\u092a\u0948\u091a \u0915\u0930\u094b] _
+
+text = 'जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "Can you log Job 409, 26 ready, zero rejected; make an invoice draft?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "जब 409 के 26 पीस तैयार हों, 2 रिजेक्ट, इनवॉइस ड्राफ्ट बनाओ",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+            "Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.",
+        ],
+    )
+    def test_question_condition_or_past_activity_cannot_request_a_new_action(text):
+        cmd = parse_command(text)
+>       assert cmd.intent == "clarification"
+E       AssertionError: assert 'record' == 'clarification'
+E         
+E         - clarification
+E         + record
+
+tests/unit/test_voice_safety.py:148: AssertionError
+_ test_question_condition_or_past_activity_cannot_request_a_new_action[Job 104, 80 ready, 5 rejected. We prepared dispatch.] _
+
+text = 'Job 104, 80 ready, 5 rejected. We prepared dispatch.'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "Can you log Job 409, 26 ready, zero rejected; make an invoice draft?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "जब 409 के 26 पीस तैयार हों, 2 रिजेक्ट, इनवॉइस ड्राफ्ट बनाओ",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+            "Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.",
+        ],
+    )
+    def test_question_condition_or_past_activity_cannot_request_a_new_action(text):
+        cmd = parse_command(text)
+>       assert cmd.intent == "clarification"
+E       AssertionError: assert 'record' == 'clarification'
+E         
+E         - clarification
+E         + record
+
+tests/unit/test_voice_safety.py:148: AssertionError
+_ test_question_condition_or_past_activity_cannot_request_a_new_action[Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.] _
+
+text = 'Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?",
+            "Can you log Job 409, 26 ready, zero rejected; make an invoice draft?",
+            "जब 104 के 80 पीस तैयार हो, 5 रिजेक्ट, डिस्पैच करो",
+            "जब 409 के 26 पीस तैयार हों, 2 रिजेक्ट, इनवॉइस ड्राफ्ट बनाओ",
+            "Job 104, 80 ready, 5 rejected. We prepared dispatch.",
+            "Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.",
+        ],
+    )
+    def test_question_condition_or_past_activity_cannot_request_a_new_action(text):
+        cmd = parse_command(text)
+>       assert cmd.intent == "clarification"
+E       AssertionError: assert 'record' == 'clarification'
+E         
+E         - clarification
+E         + record
+
+tests/unit/test_voice_safety.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_voice_conversation.py::test_reviewed_scope_can_be_replaced_before_confirmation[production only-0-0.00]
+FAILED tests/integration/test_voice_conversation.py::test_reviewed_scope_can_be_replaced_before_confirmation[dispatch only-75-0.00]
+FAILED tests/integration/test_voice_conversation.py::test_reviewed_scope_can_be_replaced_before_confirmation[invoice draft only-0-18750.00]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[No prepare dispatch and 8.5 rejected]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[\u091c\u092c 104 \u0915\u0947 80 \u092a\u0940\u0938 \u0924\u0948\u092f\u093e\u0930 \u0939\u094b, 5 \u0930\u093f\u091c\u0947\u0915\u094d\u091f, \u0921\u093f\u0938\u094d\u092a\u0948\u091a \u0915\u0930\u094b]
+FAILED tests/integration/test_voice_conversation.py::test_unclear_action_cannot_leave_older_scope_confirmable[Job 104, 80 ready, 5 rejected. We prepared dispatch.]
+FAILED tests/integration/test_voice_conversation.py::test_malformed_negative_quantity_clears_partial_actions
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Can you log Job 104, 80 ready, 5 rejected. Prepare dispatch?]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Can you log Job 409, 26 ready, zero rejected; make an invoice draft?]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[\u091c\u092c 104 \u0915\u0947 80 \u092a\u0940\u0938 \u0924\u0948\u092f\u093e\u0930 \u0939\u094b, 5 \u0930\u093f\u091c\u0947\u0915\u094d\u091f, \u0921\u093f\u0938\u094d\u092a\u0948\u091a \u0915\u0930\u094b]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Job 104, 80 ready, 5 rejected. We prepared dispatch.]
+FAILED tests/unit/test_voice_safety.py::test_question_condition_or_past_activity_cannot_request_a_new_action[Job 418, 26 ready, 2 rejected. We reserved the accepted pieces for dispatch.]
+13 failed, 1 passed, 65 deselected in 2.95s
+

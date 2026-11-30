@@ -1,0 +1,33 @@
+Command: docker compose -p kf-audit-233e2edf run --rm --no-deps -T -v "C:/Users/utkarsh/Desktop/karya flooo/tests:/app/tests:ro" test python -m pytest -q --tb=line tests/unit/test_voice_safety.py tests/integration/test_voice_conversation.py -k "rejected_goods or additive_option"
+Exit: 1
+ Container kf-audit-233e2edf-test-run-9eebcdf765e5 Creating 
+ Container kf-audit-233e2edf-test-run-9eebcdf765e5 Created 
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert (0, '5500.00') == (22, '5500.00')
+      
+      At index 0 diff: 0 != 22
+      Use -v to get more diff
+/app/tests/integration/test_voice_conversation.py:407: AssertionError: assert (0, '5500.00') == (22, '5500.00')
+E   AssertionError: assert ('record' == 'clarification'
+      
+      - clarification
+      + record)
+/app/tests/unit/test_voice_safety.py:166: AssertionError: assert ('record' == 'clarification'
+E   AssertionError: assert ('record' == 'clarification'
+      
+      - clarification
+      + record)
+/app/tests/unit/test_voice_safety.py:166: AssertionError: assert ('record' == 'clarification'
+E   AssertionError: assert ('record' == 'clarification'
+      
+      - clarification
+      + record)
+/app/tests/unit/test_voice_safety.py:166: AssertionError: assert ('record' == 'clarification'
+=========================== short test summary info ============================
+FAILED tests/integration/test_voice_conversation.py::test_additive_option_preserves_requested_dispatch_while_waiting_for_count
+FAILED tests/unit/test_voice_safety.py::test_rejected_goods_cannot_be_reinterpreted_as_an_accepted_goods_action[dispatch only for rejected pieces]
+FAILED tests/unit/test_voice_safety.py::test_rejected_goods_cannot_be_reinterpreted_as_an_accepted_goods_action[invoice draft only for rejected pieces]
+FAILED tests/unit/test_voice_safety.py::test_rejected_goods_cannot_be_reinterpreted_as_an_accepted_goods_action[prepare dispatch for the rejected pieces]
+4 failed, 80 deselected in 1.27s
+

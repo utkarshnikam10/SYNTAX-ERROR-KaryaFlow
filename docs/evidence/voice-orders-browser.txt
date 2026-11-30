@@ -1,0 +1,15 @@
+PASS one mic activation spans stock, help, unclear speech, spoken language changes and explicit stop
+PASS one microphone activation creates Job 109 and records production by voice, with a recoverable invalid choice, separate previews, explicit confirmations and a safe retry
+PASS cancelling an incomplete spoken order preserves the workshop's order register
+PASS one microphone activation navigates to Work Orders and back, then stops listening without posting a business command
+PASS optional voice guide supports keyboard skip during narration, remembered dismissal, Hindi replay, and zero microphone access or business commands
+PASS order lookup and examples are read-only, and speaking a different custom order changes only that order after confirmation
+PASS switching to Hindi preserves preview controls and stale confirmation gives visible and spoken Hindi recovery
+PASS browser workflow, correction, replay, 10 record screens, invoice PDF, keyboard focus, no unexpected browser/network errors
+PASS tablet layout and drawer keyboard control at 768x1024
+PASS mobile layout and drawer keyboard control at 390x844
+PASS microphone denial, hi-IN multi-part simulated recognition, Hindi synthesis events, and transcript correction
+PASS Devanagari speech dialogue, read-only finished stock, and execution gated on explicit confirmation
+PASS unclear speech offers a retry and preserves the editable transcript
+PASS simulated speech recovered the missing count and awaited confirmation
+Evidence: C:\Users\utkarsh\Desktop\karya flooo\docs\evidence\voice-orders
