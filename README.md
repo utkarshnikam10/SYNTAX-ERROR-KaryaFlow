@@ -4,11 +4,13 @@
 
 A supervisor reports completed and rejected units by speaking. KaryaFlow shows and reads back the proposed operations. Once authorized, a versioned transaction updates production, quality, stock, dispatch preparation and the invoice draft together.
 
+**[Open the live demo](https://karyaflow-three.vercel.app)** · [Cloud deployment details](docs/DEPLOYMENT.md)
+
 ![KaryaFlow voice workspace](docs/evidence/voice-orders/voice-order-intake-desktop.png)
 
 Built with **Django 5.2, PostgreSQL 16, native JavaScript and browser speech APIs**. [Architecture diagram and module map](docs/ARCHITECTURE.md) · [Voice commands](docs/COMMANDS.md) · [Pitch deck](docs/PITCH_DECK.pdf)
 
-Latest local verification: **444 Python tests and 14 Chrome scenarios passed**. Speech events were simulated; physical recognition and audible playback still need a device check. [Verification handoff](docs/HANDOFF.md)
+Latest verification: **450 Python tests passed**, including cloud configuration regressions, and **14 Chrome scenarios passed against the live deployment**. Speech events were simulated; physical recognition and audible playback still need a device check. [Verification handoff](docs/HANDOFF.md)
 
 ## Start locally
 

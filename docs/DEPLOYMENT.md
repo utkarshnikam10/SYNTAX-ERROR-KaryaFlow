@@ -2,6 +2,12 @@
 
 The public demo uses Vercel's native Django runtime and a separate Neon PostgreSQL database on its Free plan. It does not expose or copy the local workshop database. Each visitor gets an isolated fictional demo workshop through the existing session flow. This is a hackathon demonstration, not production account onboarding.
 
+**Live URL:** https://karyaflow-three.vercel.app  
+**Deployed source:** `1b4eeecf6e605ce7d5f0feb31d7dc649c67e9c48`  
+**Vercel deployment:** `dpl_AvPuzbiqBBoRRdUtcF96oPjP5A3M`
+
+The GitHub fetch encountered a provider API rate limit. This release instead uploaded the runtime source and local assets through Vercel's authenticated file API, recording the Git commit in deployment metadata. Automatic Git-triggered deployment is not configured. A future code update requires a new deployment.
+
 ## Configuration
 
 Connect Neon to the Vercel project to inject `DATABASE_URL` and `DATABASE_URL_UNPOOLED`. Generate `DJANGO_SECRET_KEY` once and store it as a sensitive project environment variable. Never commit connection strings, secret keys or pulled environment files. The cloud connection requires TLS and disables server-side cursors/prepared statements for the transaction pooler. Django uses exact deployment/production hosts from Vercel's system environment, secure cookies, HTTPS redirects and the trusted platform proxy header. CSRF remains enabled.

@@ -1,0 +1,6 @@
+Public workspace: 200
+Secure cookies: True
+Static JavaScript: 200
+Static font: 200
+POST without CSRF: 403 as required
+Fresh visitor API states: 0 0
