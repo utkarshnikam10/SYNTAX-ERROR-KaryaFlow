@@ -4,9 +4,11 @@
 
 KaryaFlow is running locally at http://localhost:3000. From a fresh source directory, use `docker compose up --build`. The app boots with only Docker and Compose. It generates installation-local credentials, migrates PostgreSQL, and provides isolated fictional demo workspaces. See the [README](../README.md) for startup, browser requirements and test commands.
 
+Repository renamed to **SYNTAX-ERROR-KaryaFlow** at the user’s request to identify team **SYNTAX ERROR**. The local Git remote and current documentation links use the new URL. The Vercel live URL is unchanged.
+
 ## Public cloud demo · current release
 
-Deployed November 30, 2026 with explicit user authorization: **https://karyaflow-three.vercel.app**. Vercel project `karyaflow` runs the native Django WSGI application with a separate Free-plan Neon PostgreSQL database. The user completed account authorization and accepted the integration terms. No local workshop records or credentials were uploaded. Local Compose services remained healthy. Public repository: https://github.com/utkarshnikam10/KaryaFlow.
+Deployed November 30, 2026 with explicit user authorization: **https://karyaflow-three.vercel.app**. Vercel project `karyaflow` runs the native Django WSGI application with a separate Free-plan Neon PostgreSQL database. The user completed account authorization and accepted the integration terms. No local workshop records or credentials were uploaded. Local Compose services remained healthy. Public repository: https://github.com/utkarshnikam10/SYNTAX-ERROR-KaryaFlow.
 
 The deployed runtime source is commit `1b4eeecf6e605ce7d5f0feb31d7dc649c67e9c48`, deployment `dpl_AvPuzbiqBBoRRdUtcF96oPjP5A3M`, with Vercel state READY. A GitHub fetch rate limit required uploading the same runtime files through the authenticated Vercel API. Automatic Git deployments are not connected. The first cloud build exposed Vercel's preference for `pyproject.toml`; adding the existing pinned dependencies there and a manifest parity regression fixed it. Python 3.13 is declared to match Docker. Build-time additive migrations succeeded using the direct database URL; static files are collected by Vercel.
 
@@ -18,7 +20,7 @@ The cloud browser scenarios used isolated fictional demo workspaces and simulate
 
 ## Spoken order creation and continuous voice session · previous local build
 
-Publication preparation on November 30 was explicitly authorized by the user. The repository uses `main`, includes the architecture diagram/module map and a GitHub Actions Compose verification workflow, and excludes the local review ZIP, machine-specific database fingerprints, credentials, caches and `.env` files. The intended public repository is https://github.com/utkarshnikam10/KaryaFlow. GitHub CI results must be checked separately from the local results below.
+Publication preparation on November 30 was explicitly authorized by the user. The repository uses `main`, includes the architecture diagram/module map and a GitHub Actions Compose verification workflow, and excludes the local review ZIP, machine-specific database fingerprints, credentials, caches and `.env` files. The intended public repository is https://github.com/utkarshnikam10/SYNTAX-ERROR-KaryaFlow. GitHub CI results must be checked separately from the local results below.
 
 The unfinished Antigravity chat was recovered and its final workspace source verified on November 30. Owners and supervisors can say “Create one work order”, answer the job, existing customer, existing product, quantity and exact INR rate questions, review the readback, and explicitly confirm. Editing quantity or rate uses the same shared order form and versioned draft. Corrections invalidate old confirmations. Session and tenant ownership, role checks, stale-order checks and row locks protect writes. Concurrent confirmations return one receipt and create one order. Production remains a separate preview and confirmation.
 
